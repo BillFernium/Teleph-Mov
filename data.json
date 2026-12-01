@@ -13,6 +13,11 @@
       "id": "cmx4jg480rn9x",
       "name": "Series",
       "adult": false
+    },
+    {
+      "id": "cmx4lapeyvb2b",
+      "name": "Anime",
+      "adult": false
     }
   ],
   "items": [
@@ -39,7 +44,7 @@
       "year": 2026,
       "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
       "desc": "Edición «mejorada» de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
-      "category": "cmx4jg480rn9x",
+      "category": "cmx4lapeyvb2b",
       "seasons": [
         {
           "id": "smx4k95bxf7h7",
@@ -89,7 +94,7 @@
         }
       ],
       "id": "imx4knm2lc7yv",
-      "updated": 1796122158602,
+      "updated": 1796123071687,
       "added": 1796121985917
     }
   ]
