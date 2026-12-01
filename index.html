@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mini App</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#161a2b;--bar:#1e2338;--btn:#2a3050;--tx:#eceff8;--soft:#99a1bf;--ac:#7fd0c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.w{max-width:1000px;margin:0 auto;padding:12px}
+h1{font-size:1.4rem;margin:6px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button,input,select{font-family:inherit;font-size:.95rem}
+.b{background:var(--btn);color:var(--tx);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.b.on{background:var(--ac);color:#161a2b}
+input[type=search]{width:100%;padding:10px;border-radius:8px;border:0;background:var(--bar);color:var(--tx)}
+select{background:var(--bar);color:var(--tx);border:0;border-radius:8px;padding:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:10px}
+.card{cursor:pointer;font-size:.9rem}
+.card img,.ph{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:var(--bar);display:block}
+.ph{display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.card span{display:block;margin-top:4px}
+.soft{color:var(--soft)}
+.det{display:flex;gap:14px;flex-wrap:wrap}
+.det img,.det .ph{width:170px;flex:none}
+.ep{display:block;width:100%;text-align:left;margin:4px 0}
+.box{position:relative;background:#000;aspect-ratio:16/9;border-radius:8px;overflow:hidden}
+.box iframe,.box video{width:100%;height:100%;border:0;display:block}
+.msg{padding:20px;text-align:center}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div id="home" hidden></div><div id="detail" hidden></div><div id="player" hidden></div><div id="err" class="msg" hidden></div>
+</div>
+<script>
+// ---------- Utilidades ----------
+const tg = window.Telegram && window.Telegram.WebApp;
+try { if (tg) { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const full = i => i.title + ' (' + i.year + ')';
+
+let D = null;                                   // datos (data.json)
+const S = { tab: 'lib', q: '', cat: 'all', kind: 'all' };   // filtros
+const V = { view: 'home', item: null, si: 0, ei: 0, src: 0, seasonSel: 0 }; // vista actual
+
+// Todas las acciones van agrupadas en A (evita choques de nombres)
+const A = {
+  // ----- Navegación -----
+  show(v) {
+    V.view = v;
+    ['home','detail','player'].forEach(x => $(x).hidden = (x !== v));
+    if (tg && tg.BackButton) { v === 'home' ? tg.BackButton.hide() : tg.BackButton.show(); }
+    window.scrollTo(0, 0);
+  },
+  back() {
+    if (V.view === 'player') { $('player').innerHTML = ''; A.show('detail'); }
+    else if (V.view === 'detail') A.show('home');
+  },
+  // ----- Inicio -----
+  tab(t) {
+    if (t === 'adult' && !localStorage.getItem('adultOk')) {
+      if (!confirm('Esta sección es solo para mayores de 18 años. ¿Confirmas que eres mayor de edad? (Es solo un aviso, no una seguridad real.)')) return;
+      localStorage.setItem('adultOk', '1');
+    }
+    S.tab = t; S.cat = 'all'; S.kind = 'all'; S.q = ''; A.home();
+  },
+  setCat(c) { S.cat = c; A.home(); },
+  setKind(k) { S.kind = k; A.home(); },
+  home() {
+    if (!D.settings.adultEnabled) S.tab = 'lib';
+    const ad = S.tab === 'adult';
+    const cats = D.categories.filter(c => !!c.adult === ad);
+    const bt = (t, on, f) => `<button class="b ${on ? 'on' : ''}" onclick="${f}">${esc(t)}</button>`;
+    $('home').innerHTML = `<h1>${esc(D.settings.title)}</h1>` +
+      (D.settings.adultEnabled ? `<div class="row">${bt('Biblioteca', !ad, "A.tab('lib')")}${bt('+18', ad, "A.tab('adult')")}</div>` : '') +
+      `<input type="search" id="q" placeholder="Buscar por título o año" value="${esc(S.q)}" oninput="S.q=this.value;A.grid()">` +
+      `<div class="row">${bt('Todo', S.cat === 'all', "A.setCat('all')")}${bt('Recién añadidos', S.cat === 'recent', "A.setCat('recent')")}` +
+      cats.map(c => bt(c.name, S.cat === c.id, `A.setCat('${c.id}')`)).join('') + `</div>` +
+      `<div class="row">${bt('Todo', S.kind === 'all', "A.setKind('all')")}${bt('Películas', S.kind === 'movie', "A.setKind('movie')")}${bt('Series', S.kind === 'series', "A.setKind('series')")}</div>` +
+      `<div class="grid" id="gr"></div>`;
+    A.grid(); A.show('home');
+  },
+  grid() {
+    const ad = S.tab === 'adult';
+    const adIds = new Set(D.categories.filter(c => c.adult).map(c => c.id));
+    let L = D.items.map((it, ix) => ({ it, ix })).filter(o => adIds.has(o.it.category) === ad);
+    if (S.kind !== 'all') L = L.filter(o => o.it.type === S.kind);
+    const q = norm(S.q.trim());
+    if (q) L = L.filter(o => norm(o.it.title + ' ' + o.it.year).includes(q));
+    if (S.cat === 'recent') {
+      L.sort((a, b) => ((b.it.updated || b.it.added || 0) - (a.it.updated || a.it.added || 0)) || (b.ix - a.ix));
+      L = L.slice(0, 20);
+    } else {
+      if (S.cat !== 'all') L = L.filter(o => o.it.category === S.cat);
+      L.sort((a, b) => a.it.title.localeCompare(b.it.title, 'es'));
+    }
+    $('gr').innerHTML = L.length ? L.map(o => `<div class="card" onclick="A.detail('${esc(o.it.id)}')">` +
+      (o.it.cover ? `<img src="${esc(o.it.cover)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : `<div class="ph">Sin portada</div>`) +
+      `<span>${esc(full(o.it))}</span></div>`).join('') : `<p class="soft">No hay resultados.</p>`;
+  },
+  // ----- Detalle -----
+  detail(id) {
+    const it = D.items.find(x => x.id === id); if (!it) return;
+    V.item = it; V.seasonSel = 0;
+    A.drawDetail(); A.show('detail');
+  },
+  drawDetail() {
+    const it = V.item;
+    let body = '';
+    if (it.type === 'movie') {
+      body = `<div class="row">` + (it.sources || []).map((s, i) => `<button class="b" onclick="A.playMovie(${i})">▶ ${esc(s.label || 'Opción ' + (i + 1))}</button>`).join('') + `</div>`;
+    } else {
+      const ss = it.seasons || [], s = ss[V.seasonSel];
+      body = `<select onchange="V.seasonSel=+this.value;A.drawDetail()">${ss.map((x, i) => `<option value="${i}" ${i === V.seasonSel ? 'selected' : ''}>${esc(x.title)}</option>`).join('')}</select>` +
+        (s ? s.episodes.map((e, i) => `<button class="b ep" onclick="A.playEp(${V.seasonSel},${i})">▶ ${esc(e.title)}</button>`).join('') : '<p class="soft">Sin episodios.</p>');
+    }
+    $('detail').innerHTML = `<button class="b" onclick="A.back()">← Volver</button><div class="det" style="margin-top:12px">` +
+      (it.cover ? `<img src="${esc(it.cover)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : `<div class="ph">Sin portada</div>`) +
+      `<div style="flex:1;min-width:220px"><h1>${esc(full(it))}</h1><p class="soft">${it.type === 'movie' ? 'Película' : 'Serie'}</p><p>${esc(it.desc)}</p></div></div><div style="margin-top:14px">${body}</div>`;
+  },
+  // ----- Reproductor -----
+  playMovie(i) { V.src = i; A.player(); },
+  playEp(si, ei) { V.si = si; V.ei = ei; V.src = 0; A.player(); },
+  curSources() {
+    const it = V.item;
+    return it.type === 'movie' ? (it.sources || []) : ((it.seasons[V.si] || {}).episodes[V.ei] || {}).sources || [];
+  },
+  flat() { const r = []; V.item.seasons.forEach((s, si) => s.episodes.forEach((e, ei) => r.push([si, ei]))); return r; },
+  step(d) {
+    const f = A.flat(), k = f.findIndex(p => p[0] === V.si && p[1] === V.ei), n = f[k + d];
+    if (n) A.playEp(n[0], n[1]);
+  },
+  setSrc(i) { V.src = i; A.player(); },
+  ext() { const s = A.curSources()[V.src]; if (!s) return; if (tg && tg.openLink) tg.openLink(s.url); else window.open(s.url, '_blank', 'noopener'); },
+  fs() { const b = $('box'); if (b && b.requestFullscreen) b.requestFullscreen(); },
+  fail() { const b = $('box'); if (b) b.innerHTML = '<div class="msg">No se pudo reproducir este video. Prueba otra opción o ábrelo en otra pestaña.</div>'; },
+  player() {
+    const it = V.item, srcs = A.curSources(), s = srcs[V.src];
+    let t = full(it), nav = '';
+    if (it.type === 'series') {
+      t += ' — ' + it.seasons[V.si].title + ' — ' + it.seasons[V.si].episodes[V.ei].title;
+      const f = A.flat(), k = f.findIndex(p => p[0] === V.si && p[1] === V.ei);
+      nav = `<button class="b" ${k <= 0 ? 'disabled' : ''} onclick="A.step(-1)">⏮ Anterior</button><button class="b" ${k >= f.length - 1 ? 'disabled' : ''} onclick="A.step(1)">Siguiente ⏭</button>`;
+    }
+    const m = s ? A.media(s.url) : null;
+    $('player').innerHTML = `<h1>${esc(t)}</h1><div class="box" id="box">${m ? m.html : '<div class="msg">Enlace no válido.</div>'}</div>` +
+      (m && m.generic ? `<p class="soft">Si no se ve nada, este sitio no permite verse dentro de la app: usa «Abrir en otra pestaña».</p>` : '') +
+      (srcs.length > 1 ? `<div class="row">` + srcs.map((x, i) => `<button class="b ${i === V.src ? 'on' : ''}" onclick="A.setSrc(${i})">${esc(x.label || 'Opción ' + (i + 1))}</button>`).join('') + `</div>` : '') +
+      `<div class="row"><button class="b" onclick="A.back()">← Volver</button>${nav}<button class="b" onclick="A.fs()">Pantalla completa</button><button class="b" onclick="A.ext()">Abrir en otra pestaña</button></div>`;
+    A.show('player');
+    if (m && m.hls) A.hls(m.hls);
+  },
+  // Detecta el tipo de enlace y devuelve el HTML del reproductor
+  media(url) {
+    let u; try { u = new URL(url); } catch (e) { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    const h = u.hostname.replace(/^www\./, ''), p = u.pathname; let m, id = null;
+    const fr = (src, generic) => ({ generic, html: `<iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>` });
+    if (h === 'youtu.be') id = p.slice(1);
+    else if (/(^|\.)youtube\.com$/.test(h)) id = u.searchParams.get('v') || ((m = p.match(/^\/(shorts|embed|live)\/([\w-]+)/)) && m[2]);
+    if (id) return fr('https://www.youtube-nocookie.com/embed/' + id);
+    if (/(^|\.)vimeo\.com$/.test(h) && (m = p.match(/(\d+)/))) return fr('https://player.vimeo.com/video/' + m[1]);
+    if (/(^|\.)dailymotion\.com$/.test(h) && (m = p.match(/\/video\/(\w+)/))) return fr('https://www.dailymotion.com/embed/video/' + m[1]);
+    if (h === 'dai.ly') return fr('https://www.dailymotion.com/embed/video/' + p.slice(1));
+    if (h === 'drive.google.com' && (m = p.match(/\/file\/d\/([\w-]+)/))) return fr('https://drive.google.com/file/d/' + m[1] + '/preview');
+    if (h === 'archive.org' && (m = p.match(/^\/details\/([^/]+)/))) return fr('https://archive.org/embed/' + m[1]);
+    if (/\.(mp4|webm|ogv|mov)$/i.test(p)) return { html: `<video controls playsinline src="${esc(url)}" onerror="A.fail()"></video>` };
+    if (/\.m3u8$/i.test(p)) return { hls: url, html: `<video id="hv" controls playsinline onerror="A.fail()"></video>` };
+    return fr(url, true);
+  },
+  // Reproduce .m3u8 con hls.js (o nativo en Safari/iOS)
+  hls(url) {
+    const v = $('hv'); if (!v) return;
+    const go = () => {
+      if (window.Hls && Hls.isSupported()) {
+        const h = new Hls(); h.loadSource(url); h.attachMedia(v);
+        h.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) A.fail(); });
+      } else if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;
+      else A.fail();
+    };
+    if (window.Hls) return go();
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';
+    sc.onload = go;
+    sc.onerror = () => { if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url; else A.fail(); };
+    document.head.appendChild(sc);
+  }
+};
+
+if (tg && tg.BackButton) tg.BackButton.onClick(() => A.back());
+document.addEventListener('keydown', e => { if (e.key === 'Escape') A.back(); });
+
+// ---------- Carga de datos ----------
+fetch('data.json?' + Date.now())
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { D = j; D.settings = D.settings || { title: 'Mi Cine' }; D.categories = D.categories || []; D.items = D.items || []; A.home(); })
+  .catch(() => { const e = $('err'); e.hidden = false; e.textContent = 'No se pudo cargar data.json. Revisa tu conexión y vuelve a abrir la app.'; });
+</script></body></html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel</title>
+<style>
+:root{--bg:#161a2b;--bar:#1e2338;--btn:#2a3050;--tx:#eceff8;--soft:#99a1bf;--ac:#7fd0c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,serif}
+.top{position:sticky;top:0;z-index:5;background:var(--bar);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.w{max-width:900px;margin:0 auto;padding:12px}
+button,input,select,textarea{font-family:inherit;font-size:.95rem}
+button{background:var(--btn);color:var(--tx);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--ac);color:#161a2b}
+button.dn{background:#5a2a3a}
+input,select,textarea{width:100%;background:var(--bar);color:var(--tx);border:1px solid var(--btn);border-radius:8px;padding:8px;margin:4px 0 10px}
+input[type=checkbox]{width:auto;margin:0 6px 0 0}
+label{display:block;color:var(--soft);font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.two{display:grid;grid-template-columns:3fr 1fr;gap:10px}
+.it{background:var(--bar);border-radius:10px;padding:10px;margin:8px 0}
+.ed{border-top:1px solid var(--btn);margin-top:10px;padding-top:10px}
+.sea{border:1px solid var(--btn);border-radius:10px;padding:10px;margin:10px 0}
+.soft{color:var(--soft)}
+#st.bad{color:#ff9aa8}#st.ok{color:var(--ac)}
+</style></head><body>
+<div id="app"></div>
+<script>
+// ---------- Utilidades ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+const yearOk = y => /^\d{4}$/.test(String(y).trim()) && +y >= 1888 && +y <= new Date().getFullYear() + 1;
+
+// Convierte texto <-> datos
+function parseSrc(t) {
+  return t.split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => {
+    const k = l.indexOf('|');
+    const label = k > -1 ? l.slice(0, k).trim() : '', url = k > -1 ? l.slice(k + 1).trim() : l;
+    return { label: label || 'Opción ' + (i + 1), url };
+  });
+}
+function srcText(a) { return (a || []).map(s => (s.label && !/^Opción \d+$/.test(s.label) ? s.label + ' | ' : '') + s.url).join('\n'); }
+function parseEps(t, sid) {
+  return t.split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => {
+    const p = l.split('|').map(x => x.trim());
+    let title = p[0], urls = p.slice(1).filter(Boolean);
+    if (p.length === 1 && /^https?:/i.test(l)) { title = 'Episodio ' + (i + 1); urls = [l]; }
+    return { id: sid + 'e' + (i + 1), title, sources: urls.map((u, j) => ({ label: 'Opción ' + (j + 1), url: u })) };
+  });
+}
+function epText(s) { return s.episodes.map(e => [e.title].concat(e.sources.map(x => x.url)).join(' | ')).join('\n'); }
+// Campos temporales: empiezan con "_" y no se guardan
+function prep(o) {
+  if (o._st === undefined) o._st = srcText(o.sources);
+  (o.seasons || []).forEach(s => { if (s._t === undefined) s._t = epText(s); });
+}
+function newDraft() { return { type: 'movie', title: '', year: '', cover: '', desc: '', category: (P.D && P.D.categories[0] || {}).id || '', sources: [], _st: '', seasons: [] }; }
+
+// ---------- Panel (todas las acciones viven en P) ----------
+const P = {
+  cfg: null, D: null, sha: null, dirty: false, tab: 'titles', open: {}, pcat: 'all', pq: '', draft: null,
+
+  init() {
+    try { P.cfg = JSON.parse(localStorage.getItem('adm_cfg')); } catch (e) {}
+    window.addEventListener('beforeunload', e => { if (P.dirty) { e.preventDefault(); e.returnValue = ''; } });
+    if (P.cfg && P.cfg.t) P.load(); else P.loginView();
+  },
+  loginView() {
+    const c = P.cfg || { b: 'main' };
+    $('app').innerHTML = `<div class="w"><h1>Conectar con GitHub</h1>
+      <label>Usuario de GitHub<input id="cu" value="${esc(c.u)}"></label>
+      <label>Repositorio<input id="cr" value="${esc(c.r)}"></label>
+      <label>Rama<input id="cb" value="${esc(c.b || 'main')}"></label>
+      <label>Token (fine-grained, Contents: Read and write)<input id="ct" type="password" value="${esc(c.t)}"></label>
+      <button class="on" onclick="P.connect()">Conectar</button> <p id="st" class="bad"></p></div>`;
+  },
+  connect() {
+    P.cfg = { u: $('cu').value.trim(), r: $('cr').value.trim(), b: $('cb').value.trim() || 'main', t: $('ct').value.trim() };
+    localStorage.setItem('adm_cfg', JSON.stringify(P.cfg));
+    P.load();
+  },
+  disconnect() {
+    if (P.dirty && !confirm('Hay cambios sin guardar. ¿Desconectar de todos modos?')) return;
+    P.dirty = false; localStorage.removeItem('adm_cfg'); P.cfg = null; P.D = null; P.loginView();
+  },
+  // ----- GitHub -----
+  url() { return `https://api.github.com/repos/${P.cfg.u}/${P.cfg.r}/contents/data.json`; },
+  hdr() { return { Authorization: 'Bearer ' + P.cfg.t, Accept: 'application/vnd.github+json' }; },
+  errTxt(s) {
+    return ({ 401: 'Error 401: token inválido o vencido.', 403: 'Error 403: el token no tiene permiso (Contents: Read and write) o no es de este repositorio.',
+      404: 'Error 404: revisa usuario, repositorio, rama y que data.json esté subido.', 409: 'Error 409: el archivo cambió en GitHub. Recarga el panel.' })[s] || 'Error ' + s;
+  },
+  async load() {
+    $('app').innerHTML = '<div class="w">Cargando…</div>';
+    try {
+      const r = await fetch(`${P.url()}?ref=${encodeURIComponent(P.cfg.b)}&_=${Date.now()}`, { headers: P.hdr() });
+      if (!r.ok) throw r.status;
+      const j = await r.json();
+      P.sha = j.sha; P.D = JSON.parse(unb64(j.content));
+      P.D.settings = P.D.settings || { title: 'Mi Cine', adultEnabled: false };
+      P.D.categories = P.D.categories || []; P.D.items = P.D.items || [];
+      P.draft = newDraft(); P.dirty = false; P.render();
+    } catch (e) {
+      P.loginView(); $('st').textContent = typeof e === 'number' ? P.errTxt(e) : 'No se pudo conectar: ' + e;
+    }
+  },
+  clean() { return JSON.stringify(P.D, (k, v) => k[0] === '_' ? undefined : (k === 'year' ? +v : v), 2); },
+  async save() {
+    if (!P.dirty) return true;
+    for (const it of P.D.items) if (!yearOk(it.year)) { P.status('Falta un año válido (4 dígitos) en: ' + it.title, 'bad'); return false; }
+    P.status('Guardando…', '');
+    try {
+      const r = await fetch(P.url(), { method: 'PUT', headers: P.hdr(),
+        body: JSON.stringify({ message: 'Actualizar data.json desde el panel', content: b64(P.clean()), sha: P.sha, branch: P.cfg.b }) });
+      if (!r.ok) throw r.status;
+      P.sha = (await r.json()).content.sha; P.dirty = false;
+      P.status('Guardado. La web se actualiza en 1-2 minutos', 'ok'); return true;
+    } catch (e) { P.status(typeof e === 'number' ? P.errTxt(e) : 'Error de red: ' + e, 'bad'); return false; }
+  },
+  status(t, c) { const s = $('st'); if (s) { s.textContent = t; s.className = c || ''; } },
+  mark() { P.dirty = true; P.status('Cambios sin guardar', 'bad'); },
+
+  // ----- Estructura -----
+  render() {
+    const T = [['titles', 'Títulos'], ['create', 'Crear nuevo título'], ['cats', 'Categorías'], ['gen', 'General']];
+    $('app').innerHTML = `<div class="top"><button class="on" onclick="P.save()">Guardar cambios</button><span id="st"></span>
+      <button style="margin-left:auto" onclick="P.disconnect()">Desconectar</button></div>
+      <div class="w"><div class="row">${T.map(t => `<button class="${P.tab === t[0] ? 'on' : ''}" onclick="P.go('${t[0]}')">${t[1]}</button>`).join('')}</div><div id="main"></div></div>`;
+    P.status(P.dirty ? 'Cambios sin guardar' : '', P.dirty ? 'bad' : ''); P.rt();
+  },
+  go(t) { P.tab = t; P.render(); },
+  rt() { $('main').innerHTML = ({ titles: P.tTitles, create: P.tCreate, cats: P.tCats, gen: P.tGen })[P.tab](); if (P.tab === 'titles') P.list(); },
+  get(r) { return r === 'n' ? P.draft : P.D.items.find(i => i.id === r); },
+  touch(o, r) { if (r !== 'n') { o.updated = Date.now(); P.mark(); } },
+
+  // ----- Pestaña Títulos -----
+  tTitles() {
+    const bt = (t, on, f) => `<button class="${on ? 'on' : ''}" onclick="${f}">${esc(t)}</button>`;
+    return `<h2>Títulos</h2><div class="row">${bt('Todas', P.pcat === 'all', "P.fc('all')")}` +
+      P.D.categories.map(c => bt(c.name + (c.adult ? ' (+18)' : ''), P.pcat === c.id, `P.fc('${c.id}')`)).join('') + `</div>` +
+      `<input placeholder="Buscar por título o año" value="${esc(P.pq)}" oninput="P.pq=this.value;P.list()"><div id="lst"></div>`;
+  },
+  fc(c) { P.pcat = c; P.rt(); },
+  list() {
+    const q = norm(P.pq.trim()), cn = id => (P.D.categories.find(c => c.id === id) || {}).name || 'Sin categoría';
+    const L = P.D.items.filter(i => (P.pcat === 'all' || i.category === P.pcat) && (!q || norm(i.title + ' ' + i.year).includes(q)))
+      .sort((a, b) => a.title.localeCompare(b.title, 'es'));
+    $('lst').innerHTML = L.map(i => `<div class="it"><div class="row"><b style="flex:1">${esc(i.title)} (${esc(i.year)})</b>
+      <span class="soft">${esc(cn(i.category))} · ${i.type === 'movie' ? 'Película' : 'Serie'}</span>
+      <button onclick="P.tg('${i.id}')">${P.open[i.id] ? 'Cerrar' : 'Editar'}</button><button class="dn" onclick="P.del('${i.id}')">Borrar</button></div>
+      ${P.open[i.id] ? P.ed(i, i.id) : ''}</div>`).join('') || '<p class="soft">No hay títulos.</p>';
+  },
+  tg(id) { P.open[id] = !P.open[id]; if (P.open[id]) prep(P.get(id)); P.list(); },
+  del(id) {
+    const i = P.get(id); if (!confirm('¿Borrar "' + i.title + '"?')) return;
+    P.D.items = P.D.items.filter(x => x.id !== id); P.mark(); P.list();
+  },
+
+  // ----- Editor (sirve para editar y para crear) -----
+  ed(o, r) {
+    const cats = P.D.categories.map(c => `<option value="${c.id}" ${c.id === o.category ? 'selected' : ''}>${esc(c.name)}${c.adult ? ' (+18)' : ''}</option>`).join('');
+    const f = k => `oninput="P.f('${r}','${k}',this.value)"`;
+    let h = `<div class="ed">` + (r === 'n' ? `<label>Tipo<select onchange="P.f('n','type',this.value)"><option value="movie" ${o.type === 'movie' ? 'selected' : ''}>Película</option><option value="series" ${o.type === 'series' ? 'selected' : ''}>Serie</option></select></label>` : '') +
+      `<div class="two"><label>Título<input value="${esc(o.title)}" ${f('title')}></label>
+       <label>Año (obligatorio)<input value="${esc(o.year)}" maxlength="4" inputmode="numeric" ${f('year')} onchange="P.chkY('${r}')"></label></div>
+       <label>Portada (enlace)<input value="${esc(o.cover)}" ${f('cover')}></label>
+       <label>Sinopsis<textarea rows="3" ${f('desc')}>${esc(o.desc)}</textarea></label>
+       <label>Categoría<select onchange="P.f('${r}','category',this.value)"><option value="">— elige —</option>${cats}</select></label>`;
+    if (o.type === 'movie') {
+      h += `<label>Fuentes (una por línea: Nombre opcional | enlace)<textarea rows="3" oninput="P.src('${r}',this.value)">${esc(o._st)}</textarea></label>`;
+    } else {
+      h += (o.seasons || []).map((s, i) => `<div class="sea"><div class="row"><input style="flex:1;margin:0" value="${esc(s.title)}" oninput="P.sf('${r}',${i},'title',this.value)">
+        <button onclick="P.mv('${r}',${i},-1)">↑</button><button onclick="P.mv('${r}',${i},1)">↓</button><button class="dn" onclick="P.delS('${r}',${i})">Borrar temporada</button></div>
+        <label>Episodios (uno por línea: Título | enlace | enlace alternativo opcional)<textarea rows="6" oninput="P.sf('${r}',${i},'_t',this.value)">${esc(s._t)}</textarea></label>
+        <div class="soft">Generar por patrón. Enlace con {n}, {nn} o {nnn}:</div>
+        <input id="g${r}${i}u" placeholder="https://sitio.com/serie/cap{nn}.mp4">
+        <div class="row"><input id="g${r}${i}a" style="width:90px" placeholder="Desde" inputmode="numeric"><input id="g${r}${i}z" style="width:90px" placeholder="Hasta" inputmode="numeric">
+        <button onclick="P.gen('${r}',${i})">Generar episodios por patrón</button></div></div>`).join('') +
+        `<button onclick="P.addS('${r}')">+ Temporada</button>`;
+    }
+    return h + `</div>`;
+  },
+  f(r, k, v) {
+    const o = P.get(r); o[k] = v;
+    if (r === 'n' && k === 'type') { if (v === 'series' && !o.seasons.length) o.seasons.push({ id: uid('s'), title: 'Temporada 1', episodes: [], _t: '' }); P.rt(); return; }
+    P.touch(o, r);
+  },
+  chkY(r) { const o = P.get(r); if (!yearOk(o.year)) P.status('El año debe tener 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad'); },
+  src(r, v) { const o = P.get(r); o._st = v; o.sources = parseSrc(v); P.touch(o, r); },
+  sf(r, i, k, v) { const o = P.get(r), s = o.seasons[i]; s[k] = v; if (k === '_t') s.episodes = parseEps(v, s.id); P.touch(o, r); },
+  addS(r) { const o = P.get(r); o.seasons = o.seasons || []; o.seasons.push({ id: uid('s'), title: 'Temporada ' + (o.seasons.length + 1), episodes: [], _t: '' }); P.touch(o, r); P.rt(); },
+  mv(r, i, d) { const o = P.get(r), j = i + d; if (j < 0 || j >= o.seasons.length) return; [o.seasons[i], o.seasons[j]] = [o.seasons[j], o.seasons[i]]; P.touch(o, r); P.rt(); },
+  delS(r, i) { const o = P.get(r); if (!confirm('¿Borrar "' + o.seasons[i].title + '" y sus episodios?')) return; o.seasons.splice(i, 1); P.touch(o, r); P.rt(); },
+  gen(r, i) {
+    const o = P.get(r), s = o.seasons[i], u = $('g' + r + i + 'u').value.trim(), a = +$('g' + r + i + 'a').value, z = +$('g' + r + i + 'z').value;
+    if (!u || !a || !z || z < a || z - a > 500) { alert('Escribe el enlace con {n}, y un rango válido (Desde ≤ Hasta, máx. 500).'); return; }
+    let t = s._t ? s._t.replace(/\n*$/, '\n') : '';
+    for (let n = a; n <= z; n++) {
+      const link = u.replace(/\{nnn\}/g, String(n).padStart(3, '0')).replace(/\{nn\}/g, String(n).padStart(2, '0')).replace(/\{n\}/g, n);
+      t += 'Episodio ' + n + ' | ' + link + '\n';
+    }
+    s._t = t.trim(); s.episodes = parseEps(s._t, s.id); P.touch(o, r); P.rt();
+  },
+
+  // ----- Pestaña Crear -----
+  tCreate() {
+    if (!P.D.categories.length) return '<p>Primero crea una categoría en la pestaña «Categorías».</p>';
+    return `<h2>Crear nuevo título</h2>${P.ed(P.draft, 'n')}<div class="row"><button class="on" onclick="P.pub()">Publicar y guardar</button><button class="dn" onclick="P.discard()">Descartar borrador</button></div>`;
+  },
+  discard() { if (confirm('¿Descartar el borrador?')) { P.draft = newDraft(); P.rt(); } },
+  async pub() {
+    const d = P.draft;
+    if (!d.title.trim()) return P.status('Falta el título.', 'bad');
+    if (!yearOk(d.year)) return P.status('El año es obligatorio: 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad');
+    if (!d.category) return P.status('Elige una categoría.', 'bad');
+    const n = d.type === 'movie' ? d.sources.length : d.seasons.reduce((a, s) => a + s.episodes.length, 0);
+    if (!n) return P.status('Agrega al menos una fuente o un episodio.', 'bad');
+    const it = JSON.parse(JSON.stringify(d, (k, v) => k[0] === '_' ? undefined : v));
+    it.id = uid('i'); it.title = it.title.trim(); it.added = it.updated = Date.now();
+    if (it.type === 'movie') delete it.seasons; else delete it.sources;
+    const was = P.dirty; P.D.items.push(it); P.dirty = true;
+    if (await P.save()) { P.draft = newDraft(); P.rt(); }
+    else { P.D.items.pop(); P.dirty = was; }
+  },
+
+  // ----- Pestaña Categorías -----
+  tCats() {
+    return `<h2>Categorías</h2>` + P.D.categories.map(c => `<div class="row"><input style="flex:1;margin:0" value="${esc(c.name)}" oninput="P.cn('${c.id}',this.value)">
+      <label style="margin:0"><input type="checkbox" ${c.adult ? 'checked' : ''} onchange="P.ca('${c.id}',this.checked)">+18</label>
+      <button class="dn" onclick="P.dc('${c.id}')">Borrar</button></div>`).join('') +
+      `<h3>Nueva categoría</h3><div class="row"><input id="nc" style="flex:1;margin:0" placeholder="Nombre"><label style="margin:0"><input type="checkbox" id="nca">+18</label><button class="on" onclick="P.ac()">Crear</button></div>`;
+  },
+  cn(id, v) { P.D.categories.find(c => c.id === id).name = v; P.mark(); },
+  ca(id, v) { P.D.categories.find(c => c.id === id).adult = v; P.mark(); },
+  dc(id) {
+    if (P.D.items.some(i => i.category === id)) return alert('No se puede borrar: hay títulos en esta categoría.');
+    if (!confirm('¿Borrar la categoría?')) return;
+    P.D.categories = P.D.categories.filter(c => c.id !== id); P.mark(); P.rt();
+  },
+  ac() {
+    const n = $('nc').value.trim(); if (!n) return alert('Escribe un nombre.');
+    P.D.categories.push({ id: uid('c'), name: n, adult: $('nca').checked }); if (!P.draft.category) P.draft.category = P.D.categories[0].id; P.mark(); P.rt();
+  },
+
+  // ----- Pestaña General -----
+  tGen() {
+    return `<h2>General</h2><label>Título de la app<input value="${esc(P.D.settings.title)}" oninput="P.D.settings.title=this.value;P.mark()"></label>
+      <label><input type="checkbox" ${P.D.settings.adultEnabled ? 'checked' : ''} onchange="P.D.settings.adultEnabled=this.checked;P.mark()">Mostrar la sección +18</label>`;
+  }
+};
+P.init();
+</script></body></html>

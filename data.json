@@ -1,0 +1,12 @@
+{
+  "settings": { "title": "Mi Cine", "adultEnabled": false },
+  "categories": [ { "id": "c1", "name": "Ejemplos", "adult": false } ],
+  "items": [
+    {
+      "id": "i1", "type": "movie", "title": "Cosmos Laundromat", "year": 2015,
+      "cover": "", "desc": "Cortometraje de ejemplo de la Blender Foundation (licencia libre). Bórralo cuando quieras.",
+      "category": "c1", "added": 1700000000000, "updated": 1700000000000,
+      "sources": [ { "label": "Opción 1", "url": "https://www.youtube.com/watch?v=Y-rmzh0PI3c" } ]
+    }
+  ]
+}
