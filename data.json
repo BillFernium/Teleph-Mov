@@ -32,6 +32,45 @@
       "id": "imx4k8jiog5oy",
       "updated": 1796121503409,
       "added": 1796121282768
+    },
+    {
+      "type": "series",
+      "title": "Dragon Ball Super: Beerus",
+      "year": 2026,
+      "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "desc": "Edición «mejorada» de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
+      "category": "cmx4jg480rn9x",
+      "seasons": [
+        {
+          "id": "smx4k95bxf7h7",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smx4k95bxf7h7e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://cd551p.cloudatacdn.com/u5kj7fnb7dplsdgge4hl2mkhj77mssxn4pcgholccamqr33qhylbqcnbg7sa/cy8x7pusi7~02QOOe53Yd?token=e7l5tyh0cyfe8yn7djjqa70f&expiry=1796121770210"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://mp4upload.com/e8fenhpgypcl"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imx4knm2lc7yv",
+      "updated": 1796121985917,
+      "added": 1796121985917
     }
   ]
 }
