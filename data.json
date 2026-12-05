@@ -113,6 +113,23 @@
       "id": "imxax7tfa7eik",
       "updated": 1796505881014,
       "added": 1796505881014
+    },
+    {
+      "type": "movie",
+      "title": "Hope: El primer impacto",
+      "year": 2026,
+      "cover": "https://pimcore-content.cinepolis.com/assets/Mexico/Tickets/Movies/HopeElPrimerImpacto/Es/HOPE_Cinepolis_MX_DESKTOP_720_x_1022_2.jpg",
+      "desc": "Tras un extraño hallazgo cerca de una aislada ciudad portuaria, los habitantes se ven envueltos en una desesperada lucha por la supervivencia.",
+      "category": "c1",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://files.eintim.me/content/cdn/QUvkNpBxwLdn.mp4"
+        }
+      ],
+      "id": "imxax93hgtxus",
+      "updated": 1796505940708,
+      "added": 1796505940708
     }
   ]
 }
