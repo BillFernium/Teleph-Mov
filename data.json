@@ -170,6 +170,35 @@
       "id": "imxax93hgtxus",
       "updated": 1796505940708,
       "added": 1796505940708
+    },
+    {
+      "type": "series",
+      "title": "Youjo Senki",
+      "year": 2017,
+      "cover": "https://m.media-amazon.com/images/M/MV5BODY1NjI0ZTgtNTVlNy00Zjk0LWEzYjUtNTIxZGJmNDY1YTA3XkEyXkFqcGc@._V1_.jpg",
+      "desc": "Tanya Degurechaff es una joven soldado infame por su crueldad depredadora y su asombrosa aptitud táctica, lo que le ha valido el apodo de \"El Diablo del Rin.\" Sin embargo, debajo de su apariencia inocente se esconde el alma de un hombre que desafió a Being X, el autoproclamado Dios, a una batalla de ingenio, lo que resultó en que él fuera reencarnado como una niña pequeña en un mundo de guerra mágica. Decidida a desafiar su destino, Tanya se propone ascender en las filas del ejército de su país mientras este se sumerge lentamente en una guerra mundial, con solo Being X como el obstáculo más formidable para recrear la vida pacífica que alguna vez conoció. Pero sus acciones perceptivas e iniciativa en combate tienen un efecto secundario no intencionado: propulsar al poderoso Imperio para convertirse en una de las naciones más poderosas de la historia de la humanidad.",
+      "category": "cmx4lapeyvb2b",
+      "seasons": [
+        {
+          "id": "smxb0dhjtqsv0",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smxb0dhjtqsv0e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/0a6c9feed40000c3f57c4827b859be1b"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imxb0do0q6jgp",
+      "updated": 1796511192794,
+      "added": 1796511192794
     }
   ]
 }
