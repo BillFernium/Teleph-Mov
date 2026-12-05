@@ -96,6 +96,23 @@
       "id": "imx4knm2lc7yv",
       "updated": 1796123071687,
       "added": 1796121985917
+    },
+    {
+      "type": "movie",
+      "title": "Clayface",
+      "year": 2026,
+      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsE_JvfPwlLtvzTgwxA-6pubRaqA9Db-EO898yyS-YVQ&s=10",
+      "desc": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+      "category": "c1",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://files.eintim.me/content/cdn/utXIpPWDeUdP.mp4"
+        }
+      ],
+      "id": "imxax7tfa7eik",
+      "updated": 1796505881014,
+      "added": 1796505881014
     }
   ]
 }
