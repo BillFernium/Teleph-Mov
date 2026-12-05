@@ -40,10 +40,10 @@
     },
     {
       "type": "series",
-      "title": "Dragon Ball Super: Beerus {Japones}",
+      "title": "Dragon Ball Super: Beerus",
       "year": 2026,
       "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      "desc": "Edición «mejorada» de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
+      "desc": "Dragon Ball Super: Beerus es una versión mejorada, remasterizada y con animación renovada de los primeros arcos de la serie original de Dragon Ball Super.",
       "category": "cmx4lapeyvb2b",
       "seasons": [
         {
@@ -59,12 +59,82 @@
                   "url": "https://player.zilla-networks.com/m3u8/34f02159aeb4ad76bd01a5d45e0f9621"
                 }
               ]
+            },
+            {
+              "id": "smx4k95bxf7h7e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/3586d5b0201df9527045f57c57eb9241"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/9a6c0ec4c00c767f6bd8dbf8b15c919d"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/b8eefb914c9538c9c583c09a431fc481"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e5",
+              "title": "Episodio 5",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/57fc9eb373741b493dd2b90030ec7740"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e6",
+              "title": "Episodio 6",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/ea2381c893bcff704a06febfca47a0a1"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e7",
+              "title": "Episodio 7",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/9784b782932699c43d393ae0cce82a05"
+                }
+              ]
+            },
+            {
+              "id": "smx4k95bxf7h7e8",
+              "title": "Episodio 8",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/6864452c02d5a5afb3068756775f9bcc"
+                }
+              ]
             }
           ]
         }
       ],
       "id": "imx4knm2lc7yv",
-      "updated": 1796508220975,
+      "updated": 1796508565012,
       "added": 1796121985917
     },
     {
@@ -100,24 +170,6 @@
       "id": "imxax93hgtxus",
       "updated": 1796505940708,
       "added": 1796505940708
-    },
-    {
-      "type": "series",
-      "title": "Dragon Ball Super: Beerus {Latino}",
-      "year": 2026,
-      "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-      "desc": "Han pasado varios años desde la feroz batalla contra Majin Buu, y la Tierra ha recuperado por fin un breve momento de paz. Al mismo tiempo, Beerus, el Dios de la Destrucción, despierta de su largo y profundo sueño. Incluso Kaio del Norte y Shin, conscientes del abrumador poder de Beerus para destruir planetas enteros, observan su despertar con gran temor... Mientras tanto, Beerus oye rumores de un Saiyan que derrotó a Freezer... y aparece de repente ante Goku. Perseguida por Beerus, el ser más fuerte del universo, la Tierra está en grave peligro. Así comienza una batalla cósmica entre el Dios de la Destrucción y Goku y sus aliados, un conflicto que sacudirá el universo entero. Versión remasterizada y reeditada de Dragon Ball Super.",
-      "category": "cmx4lapeyvb2b",
-      "seasons": [
-        {
-          "id": "smxax9j3pc2h7",
-          "title": "Temporada 1",
-          "episodes": []
-        }
-      ],
-      "id": "imxaxew6jvquf",
-      "updated": 1796506840753,
-      "added": 1796506211179
     }
   ]
 }
