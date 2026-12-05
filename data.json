@@ -304,10 +304,136 @@
               ]
             }
           ]
+        },
+        {
+          "id": "smxb11nn6w9p9",
+          "title": "Temporada 2",
+          "episodes": [
+            {
+              "id": "smxb11nn6w9p9e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/bc26fdc54831e310108dba631a7cb988"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/ff734b747fbb87daa1b1ecfd0d3cd591"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/9cfed461f576cedc8f5e08606df4cb94"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/26907ea64cbc4008cf6006dfc0dd7de5"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e5",
+              "title": "Episodio 5",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/f74ff0adf902d18e24417017ef04293a"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e6",
+              "title": "Episodio 6",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/aaf5ac3dfcc1a1b97625a80ff65793b4"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e7",
+              "title": "Episodio 7",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/966e78f7d38a921babbe0cc91778a2cc"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e8",
+              "title": "Episodio 8",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/ea684f699d27a876cb4f0380e081836d"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e9",
+              "title": "Episodio 9",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/8b186051b1b042b692605345b2d78000"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e10",
+              "title": "Episodio 10",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/fc4f6730b764e8849ef84766dd938743"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e11",
+              "title": "Episodio 11",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/bedbec67fe0ab5dabf9cac4d02959998"
+                }
+              ]
+            },
+            {
+              "id": "smxb11nn6w9p9e12",
+              "title": "Episodio 12",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/f6e83ca86bf78a164624fb72f3d24f04"
+                }
+              ]
+            }
+          ]
         }
       ],
       "id": "imxb0do0q6jgp",
-      "updated": 1796512290699,
+      "updated": 1796512453216,
       "added": 1796511192794
     }
   ]
