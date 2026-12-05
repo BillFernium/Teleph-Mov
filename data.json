@@ -49,11 +49,22 @@
         {
           "id": "smx4k95bxf7h7",
           "title": "Temporada 1",
-          "episodes": []
+          "episodes": [
+            {
+              "id": "smx4k95bxf7h7e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://mixdrop.top/e/4ddo4z64f39jr3"
+                }
+              ]
+            }
+          ]
         }
       ],
       "id": "imx4knm2lc7yv",
-      "updated": 1796506851194,
+      "updated": 1796506915126,
       "added": 1796121985917
     },
     {
