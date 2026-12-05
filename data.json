@@ -49,52 +49,11 @@
         {
           "id": "smx4k95bxf7h7",
           "title": "Temporada 1",
-          "episodes": [
-            {
-              "id": "smx4k95bxf7h7e1",
-              "title": "Episodio 1",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://cd551p.cloudatacdn.com/u5kj7fnb7dplsdgge4hl2mkhj77mssxn4pcgholccamqr33qhylewcvbg7sa/2ld99m6szj~gHL044LWVn?token=e7l5tyh0cyfe8yn7djjqa70f&expiry=1796122107347"
-                }
-              ]
-            },
-            {
-              "id": "smx4k95bxf7h7e2",
-              "title": "Episodio 2",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://v504gg.cloudatacdn.com/u5kj7gvq6pplsdgge6m32n2ejko6pmpu4du6jjc6333fjgb2vdm3dj6rjtgq/rr070xqhit~dbfCMzyTmR?token=kmp9yu5hmznolbav4bekwkg1&expiry=1796122122124"
-                }
-              ]
-            },
-            {
-              "id": "smx4k95bxf7h7e3",
-              "title": "Episodio 3",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://re585ll.cloudatacdn.com/u5kj77yoadp3sdgge5c3y3qxjhsscpqlzs4n6spvubnlfhuhufu4zzb6cl2q/mx05n9csgf~cnQUFsRGd3?token=5s20jtc9vffvfhf6zzndn19l&expiry=1796122136399"
-                }
-              ]
-            },
-            {
-              "id": "smx4k95bxf7h7e4",
-              "title": "Episodio 4",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://ss598lo.cloudatacdn.com/u5kj7iitctp3sdgge5bigpaed5n7tz4t2ohn36khn2yu7pdy6s7idc3e237a/38de9qjybn~ZXC5YS9kBm?token=8fl9s3r4u6yk8nm01dix1fll&expiry=1796122151629"
-                }
-              ]
-            }
-          ]
+          "episodes": []
         }
       ],
       "id": "imx4knm2lc7yv",
-      "updated": 1796506007649,
+      "updated": 1796506851194,
       "added": 1796121985917
     },
     {
@@ -142,92 +101,11 @@
         {
           "id": "smxax9j3pc2h7",
           "title": "Temporada 1",
-          "episodes": [
-            {
-              "id": "smxax9j3pc2h7e1",
-              "title": "Episodio 1",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a4.mp4upload.com:183/d/xkx3jmnuz3b4quuok2saaz2djiprmbhigegjkp3hp6by56m2l7pk3lpv4zvxskbyhlh7a6a3/video.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e2",
-              "title": "Episodio 2",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a4.mp4upload.com:183/d/xkxy6c5uz3b4quuokgseuz22jo3venxvnq32ixx3aw4ww6npngyg63skkwzvl22gvp5hglie/video.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e3",
-              "title": "Episodio 3",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a3.mp4upload.com:183/d/xsx34qnuz3b4quuonwsasystkgnvvrlbjcysvn4s46pfry4stisxfunqzkhg746kkubysdet/video.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e4",
-              "title": "Episodio 4",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://fcgbwu5x4pis.drewimplemnt.top/d/ggzosetko7hvw4m6osvn33qty3x5operh2n5fo4ekven7epkk7sqrx4iviste4cwctcty4tm/Beerus04.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e5",
-              "title": "Episodio 5",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://fcgbwu5x4pis.drewimplemnt.top/d/ggzepqtko7hvw4m6iovm76y43oc3vk6oqxc4mx4ctylzfp6dg2oofz3udlyf2eqgcddq6gml/05-DragonBallSuperBeerus.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e6",
-              "title": "Episodio 6",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a3.mp4upload.com:183/d/xsx2r35uz3b4quuok6sa2p2zjptwhjienrtm6q5cfrlcnv7y3cp3slpvomjsy2lm5vevtwot/video.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e7",
-              "title": "Episodio 7",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a4.mp4upload.com:183/d/xkxsal5uz3b4quuokose4psgcokoox5zzp5bkpu2obajnihuylriaqocho2uuit72yy563mp/video.mp4"
-                }
-              ]
-            },
-            {
-              "id": "smxax9j3pc2h7e8",
-              "title": "Episodio 8",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://a3.mp4upload.com:183/d/xsxqndnxz3b4quuoncsasmaqi23ol6nvwtkteuixqphfzlvfzwzyf2i7faklu7ufmmtvkxtd/video.mp4"
-                }
-              ]
-            }
-          ]
+          "episodes": []
         }
       ],
       "id": "imxaxew6jvquf",
-      "updated": 1796506437642,
+      "updated": 1796506840753,
       "added": 1796506211179
     }
   ]
