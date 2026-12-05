@@ -40,7 +40,7 @@
     },
     {
       "type": "series",
-      "title": "Dragon Ball Super: Beerus",
+      "title": "Dragon Ball Super: Beerus {Japones}",
       "year": 2026,
       "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
       "desc": "Edición «mejorada» de Dragon Ball Super que incluye una gran cantidad de escenas nuevas y redibujadas, una narrativa reconstruida y un apartado visual actualizado para ofrecer una representación más fiel e inmersiva del manga original de Akira Toriyama.",
@@ -94,7 +94,7 @@
         }
       ],
       "id": "imx4knm2lc7yv",
-      "updated": 1796123071687,
+      "updated": 1796506007649,
       "added": 1796121985917
     },
     {
@@ -130,6 +130,65 @@
       "id": "imxax93hgtxus",
       "updated": 1796505940708,
       "added": 1796505940708
+    },
+    {
+      "type": "series",
+      "title": "Dragon Ball Super: Beerus {Latino}",
+      "year": 2026,
+      "cover": "https://m.media-amazon.com/images/M/MV5BMGZlN2Q4ODgtYjZiNC00MTU4LWFkMmUtNmFhOTdjMjQ3YTQwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "desc": "Han pasado varios años desde la feroz batalla contra Majin Buu, y la Tierra ha recuperado por fin un breve momento de paz. Al mismo tiempo, Beerus, el Dios de la Destrucción, despierta de su largo y profundo sueño. Incluso Kaio del Norte y Shin, conscientes del abrumador poder de Beerus para destruir planetas enteros, observan su despertar con gran temor... Mientras tanto, Beerus oye rumores de un Saiyan que derrotó a Freezer... y aparece de repente ante Goku. Perseguida por Beerus, el ser más fuerte del universo, la Tierra está en grave peligro. Así comienza una batalla cósmica entre el Dios de la Destrucción y Goku y sus aliados, un conflicto que sacudirá el universo entero. Versión remasterizada y reeditada de Dragon Ball Super.",
+      "category": "cmx4lapeyvb2b",
+      "seasons": [
+        {
+          "id": "smxax9j3pc2h7",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smxax9j3pc2h7e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://a4.mp4upload.com:183/d/xkx3jmnuz3b4quuok2saaz2djiprmbhigegjkp3hp6by56m2l7pk3lpv4zvxskbyhlh7a6a3/video.mp4"
+                }
+              ]
+            },
+            {
+              "id": "smxax9j3pc2h7e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://a4.mp4upload.com:183/d/xkxy6c5uz3b4quuokgseuz22jo3venxvnq32ixx3aw4ww6npngyg63skkwzvl22gvp5hglie/video.mp4"
+                }
+              ]
+            },
+            {
+              "id": "smxax9j3pc2h7e3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://a3.mp4upload.com:183/d/xsx34qnuz3b4quuonwsasystkgnvvrlbjcysvn4s46pfry4stisxfunqzkhg746kkubysdet/video.mp4"
+                }
+              ]
+            },
+            {
+              "id": "smxax9j3pc2h7e4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://fcgbwu5x4pis.drewimplemnt.top/d/ggzosetko7hvw4m6osvn33qty3x5operh2n5fo4ekven7epkk7sqrx4iviste4cwctcty4tm/Beerus04.mp4"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imxaxew6jvquf",
+      "updated": 1796506211179,
+      "added": 1796506211179
     }
   ]
 }
