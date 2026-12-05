@@ -1,7 +1,7 @@
 {
   "settings": {
-    "title": "Mi Cine",
-    "adultEnabled": false
+    "title": "FUNTV",
+    "adultEnabled": true
   },
   "categories": [
     {
