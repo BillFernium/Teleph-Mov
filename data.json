@@ -242,12 +242,72 @@
                   "url": "https://player.zilla-networks.com/m3u8/eacab2578bebbbd6e9f55aa6c7b3fc09"
                 }
               ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e7",
+              "title": "Episodio 7",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/43aa384d5293b073b6d961d14dfa3e15"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e8",
+              "title": "Episodio 8",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/751eb5cccc43f14ccd52781a92af4c1c"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e9",
+              "title": "Episodio 9",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/b0c7fd1059ba848af31e1680ccb25c6a"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e10",
+              "title": "Episodio 10",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/a3e50bbe34114d24245439179403fd74"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e11",
+              "title": "Episodio 11",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/39bbc137b6021ffb631fb213396aa92e"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e12",
+              "title": "Episodio 12",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/9af70a55b489db49d54d15196f1a54a2"
+                }
+              ]
             }
           ]
         }
       ],
       "id": "imxb0do0q6jgp",
-      "updated": 1796512203559,
+      "updated": 1796512290699,
       "added": 1796511192794
     }
   ]
