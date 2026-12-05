@@ -192,12 +192,62 @@
                   "url": "https://player.zilla-networks.com/m3u8/0a6c9feed40000c3f57c4827b859be1b"
                 }
               ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/6b9cb6c47e4b40955e5ced805877e2f8"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/fe1e9e6b604562c647f402d552cb6c7e"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/a0582477624bd82b325ec2b4cf4ed2ee"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e5",
+              "title": "Episodio 5",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/494c39ae210b0bf94ad381a071076a02"
+                }
+              ]
+            },
+            {
+              "id": "smxb0dhjtqsv0e6",
+              "title": "Episodio 6",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/eacab2578bebbbd6e9f55aa6c7b3fc09"
+                }
+              ]
             }
           ]
         }
       ],
       "id": "imxb0do0q6jgp",
-      "updated": 1796511192794,
+      "updated": 1796512203559,
       "added": 1796511192794
     }
   ]
