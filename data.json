@@ -467,6 +467,35 @@
       "id": "imxb1u2k9ive1",
       "updated": 1796513637753,
       "added": 1796513637753
+    },
+    {
+      "type": "series",
+      "title": "TEST",
+      "year": 2023,
+      "cover": "https://resizing.flixster.com/cfacnL6SZIMI7scWbeS4eGbNt4Q=/fit-in/352x330/v2/https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p19575001_b_v8_ai.jpg",
+      "desc": "Loki es llevado ante la misteriosa organización llamada AVT (Autoridad de Variación Temporal) después de los acontecimientos ocurridos en \"Avengers: Endgame (2019)\" y se le da a elegir enfrentarse a ser borrado de la existencia debido a que es una \"variante de tiempo\" o ayudar a arreglar la línea de tiempo y detener una amenaza mayor.",
+      "category": "c1",
+      "seasons": [
+        {
+          "id": "smxcm0swsnwwu",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smxcm0swsnwwue1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://drive.google.com/file/d/1hAq-2Xeya1V0oUYYpmffFOjUX7Lk_9st/view?usp=drive_link"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imxcmlmkebh9t",
+      "updated": 1796608981886,
+      "added": 1796608981886
     }
   ]
 }
