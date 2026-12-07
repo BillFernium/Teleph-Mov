@@ -470,11 +470,11 @@
     },
     {
       "type": "series",
-      "title": "test",
-      "year": 2000,
-      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQyokXtO4WOX045go27H_wPtAYnX-rTvpf-K5EAA2U3A&s=10",
-      "desc": "",
-      "category": "cmx4jg480rn9x",
+      "title": "Dark Summoner to Dekiteiru",
+      "year": 2026,
+      "cover": "https://www.animenewsnetwork.com/images/encyc/A38505-3689012875.1789646883.jpg",
+      "desc": "Tras reiniciarse, Visión ha estado huyendo de quienes pretenden convertirlo en un arma y ahora se encuentra escondido. Buscando un nuevo propósito, pide consejo a las distintas IA que están integradas en su programación, incluidos Friday, Edith, Jarvis y el infame Ultrón. Su discreta existencia llega a su fin cuando una recompensa por su cabeza le obliga a huir junto a Thomas Shepard, un misterioso joven que podría ser la reencarnación de su hijo. Mientras evita ser capturado, Visión tendrá que enfrentarse a su propia naturaleza, resistirse a la influencia de Ultrón y desentrañar el misterio que rodea a su joven compañero si quiere sobrevivir.",
+      "category": "cmx4lapeyvb2b",
       "seasons": [
         {
           "id": "smxcnrwd0dxxr",
@@ -486,7 +486,97 @@
               "sources": [
                 {
                   "label": "Opción 1",
-                  "url": "https://hi3thh5oxxww.acek-cdn.com/hls2/01/08715/act2xsp3bgfy_n/index-v1-a1.m3u8?t=bVUEk1tkNhDYxK5t0hnjQovFw0wYJa9PcV-fC1Fuj-s&s=1796611097&e=129600&f=43576748&srv=F6vE2P5Wjncn&i=0.4&sp=500&p1=F6vE2P5Wjncn&p2=F6vE2P5Wjncn&asn=13999"
+                  "url": "https://player.zilla-networks.com/m3u8/086c493f19d4a835854fa8b2cfe541ed"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/cc6b3dbb2e355901f226a82920072253"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/375b93e8ca5d20a16567898047eb0dbc"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/908eefd961f46a0c063cd37acd72f43e"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre5",
+              "title": "Episodio 5",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/4f6a01545e86dcea3383996b778e551d"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre6",
+              "title": "Episodio 6",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/5afe0bbb427f1558c0ecadea0ff8e974"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre7",
+              "title": "Episodio 7",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/def48d6ba8185332dec732d0c3493ce6"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre8",
+              "title": "Episodio 8",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/3046944f67f9f53ef64613813ce17eec"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre9",
+              "title": "Episodio 9",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/778c0f26e0ad27bd6a2c5e30907e418a"
+                }
+              ]
+            },
+            {
+              "id": "smxcnrwd0dxxre10",
+              "title": "Episodio 10",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://player.zilla-networks.com/m3u8/340199cb93c34456a8206c5eb789a05d"
                 }
               ]
             }
@@ -494,7 +584,7 @@
         }
       ],
       "id": "imxcnwobwo8eg",
-      "updated": 1796611177004,
+      "updated": 1796613621861,
       "added": 1796611177004
     }
   ]
