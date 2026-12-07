@@ -586,6 +586,23 @@
       "id": "imxcnwobwo8eg",
       "updated": 1796613751598,
       "added": 1796611177004
+    },
+    {
+      "type": "movie",
+      "title": "Dragon Ball Super: Super Hero",
+      "year": 2022,
+      "cover": "https://m.media-amazon.com/images/M/MV5BNzdmODI2YzQtNGFjOS00MmUxLTg4ODYtYzQ0MTM5ZGVkMzJjXkEyXkFqcGc@._V1_.jpg",
+      "desc": "Son Goku destruyó en su momento al Ejército Red Ribbon. Ahora ciertos individuos que continuaron con su legado han creado los Androides definitivos: Gamma 1 y Gamma 2. Estos dos Androides dicen ser superhéroes y atacan a Piccolo y a Gohan… ¿Cuál es el objetivo del Ejército Red Ribbon? Ante el peligro inminente, ¡es la hora de tu despertar, superhéroe!",
+      "category": "c1",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://player.zilla-networks.com/m3u8/c73495e55343d369a34616864a6091df"
+        }
+      ],
+      "id": "imxcpp8r3a2ll",
+      "updated": 1796614189455,
+      "added": 1796614189455
     }
   ]
 }
