@@ -467,55 +467,6 @@
       "id": "imxb1u2k9ive1",
       "updated": 1796513637753,
       "added": 1796513637753
-    },
-    {
-      "type": "series",
-      "title": "Batman: El enmascarado",
-      "year": 2024,
-      "cover": "https://m.media-amazon.com/images/M/MV5BMjI1Y2NmNDgtZDVmMy00MjcwLTgwNmItMTFmMjcxMWRlYzQwXkEyXkFqcGc@._V1_.jpg",
-      "desc": "Forjado en el fuego de la tragedia, el multimillonario Bruce Wayne se transforma en Batman, un personaje a la vez más y menos que humano. Noche a noche, contra viento y marea, libra su incesante batalla solo contra el crimen.",
-      "category": "cmx4jg480rn9x",
-      "seasons": [
-        {
-          "id": "smxcmvlvewoyr",
-          "title": "Temporada 1",
-          "episodes": [
-            {
-              "id": "smxcmvlvewoyre1",
-              "title": "Episodio 1",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://edge1-madrid-sprintcdn.r66nv9ed.com/hls2/05/11732/frbgzi1cdahb_x/index-v1-a1.m3u8?t=UAkGrySK27rTpjN2Wi3BcnCg1rPBB2cTIoiQguwxIu8&s=1796610493&e=10800&f=58661321&srv=1055&asn=13999&sp=5500&p=0"
-                }
-              ]
-            },
-            {
-              "id": "smxcmvlvewoyre2",
-              "title": "Episodio 2",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/01/11732/ypjpo8w4le4k_x/index-v1-a1.m3u8?t=7Z-5ZjIutVi6SRoAHvLksVC4id9UawJx-OaWhHQOjqM&s=1796610746&e=10800&f=58661325&srv=1065&asn=13999&sp=5500&p=0"
-                }
-              ]
-            },
-            {
-              "id": "smxcmvlvewoyre3",
-              "title": "Episodio 3",
-              "sources": [
-                {
-                  "label": "Opción 1",
-                  "url": "https://edge1-waw-sprintcdn.r66nv9ed.com/hls2/06/11732/36663qf2q5to_x/index-v1-a1.m3u8?t=1SWyggxY0IMmYj5tkFw4i7yZMoUJDwq5nwYHbR573qc&s=1796610811&e=10800&f=58661320&srv=1050&asn=13999&sp=5500&p=0"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "id": "imxcnpbj26a7j",
-      "updated": 1796610833822,
-      "added": 1796610833822
     }
   ]
 }
