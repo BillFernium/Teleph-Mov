@@ -603,6 +603,35 @@
       "id": "imxcpp8r3a2ll",
       "updated": 1796614189455,
       "added": 1796614189455
+    },
+    {
+      "type": "series",
+      "title": "Darling in the FranXX",
+      "year": 2018,
+      "cover": "https://m.media-amazon.com/images/M/MV5BYWNlYzk1NGQtNTZkNi00YzJiLWJkMWUtZTYzNjI3YTc5ZDRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "desc": "En un futuro distópico, Hiro, un piloto en una ciudad-fortaleza, pierde su habilidad para pilotar un robot Franxx. Su vida cambia al encontrarse con Zero Two, una misteriosa chica con cuernos, y juntos enfrentan amenazas gigantes.",
+      "category": "cmx4lapeyvb2b",
+      "seasons": [
+        {
+          "id": "smxcprv85xd9b",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smxcprv85xd9be1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://ugc-cdn-caching-n3gg3b6gd51mnarvry.cloudwindow-route.com/engine/hls2/01/09333/acxc0dqdyp13_,n,.urlset/index-v1-a1.m3u8?t=MdAxYFGCMdWm5NQHQ2SBjwd8QRAMlU8gjNJYITC_ZPc&s=1796614407&e=14400&f=84161908&node=Gphe3bj/cxApYYFRESSj4VyN+VMskBDW0my8EBIdb2g=&i=189.192&sp=2500&asn=13999&q=n&rq=aECZFuckQLVGxDxdiWSVAER3mCf2UvL10H62SuKo"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imxcpxcyg4gkl",
+      "updated": 1796614568152,
+      "added": 1796614568152
     }
   ]
 }
