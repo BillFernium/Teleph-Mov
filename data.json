@@ -753,6 +753,23 @@
       "id": "imxcrfcob27d4",
       "updated": 1796618227148,
       "added": 1796617087211
+    },
+    {
+      "type": "movie",
+      "title": "Avengers: Doomsday",
+      "year": 2026,
+      "cover": "https://m.media-amazon.com/images/M/MV5BNzY4ODExMWUtNDY5MS00NTAwLWI0MTAtNjc0YjY4ZjhmMDE3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "desc": "Avengers: Doomsday reúne a héroes de tres universos —los Vengadores/UCM, los Cuatro Fantásticos y los X-Men— para enfrentar al Doctor Doom en medio del colapso multiversal",
+      "category": "c1",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://od.lk/s/NDhfNzQwNjc0OTlfVUdUaW8/D00msd4y.mp4"
+        }
+      ],
+      "id": "imxqlwummkwz9",
+      "updated": 1797454352398,
+      "added": 1797454352398
     }
   ]
 }
