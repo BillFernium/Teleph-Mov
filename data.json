@@ -803,6 +803,35 @@
       "id": "imy6ubzf3kyus",
       "updated": 1798435954191,
       "added": 1798435954191
+    },
+    {
+      "type": "series",
+      "title": "The Blacklist",
+      "year": 2013,
+      "cover": "https://m.media-amazon.com/images/M/MV5BMTExZDMyMWYtOWVhZC00YjM4LTljZGYtMWVhMmZkZTNjM2Q3XkEyXkFqcGc@._V1_.jpg",
+      "desc": "El criminal más buscado del mundo, Thomas Raymond Reddington (James Spader), se entrega misteriosamente y se ofrece a delatar a todos los que alguna vez han colaborado con él. Su única condición: sólo colaborará con Elisabeth Keen (Megan Boone), una nueva agente del FBI, con quien parece tener alguna conexión que ella desconoce.",
+      "category": "cmx4jg480rn9x",
+      "seasons": [
+        {
+          "id": "smy6xatu514wc",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smy6xatu514wce1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/278d8c749584"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imy6xfnzevna3",
+      "updated": 1798441164842,
+      "added": 1798441164842
     }
   ]
 }
