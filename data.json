@@ -467,23 +467,6 @@
       "added": 1796511192794
     },
     {
-      "type": "movie",
-      "title": "Las Estrellas {Mexico}",
-      "year": 2026,
-      "cover": "https://pbs.twimg.com/profile_images/919459580358230016/aDXdiVvh_400x400.jpg",
-      "desc": "Canal de las Estrellas Mexico",
-      "category": "cmxb1pr32tkf7",
-      "sources": [
-        {
-          "label": "Opción 1",
-          "url": "https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8"
-        }
-      ],
-      "id": "imxb1u2k9ive1",
-      "updated": 1796513637753,
-      "added": 1796513637753
-    },
-    {
       "type": "series",
       "title": "Dark Summoner to Dekiteiru",
       "year": 2026,
