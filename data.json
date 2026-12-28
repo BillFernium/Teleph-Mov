@@ -799,6 +799,22 @@
       "id": "imy6xfnzevna3",
       "updated": 1798441164842,
       "added": 1798441164842
+    },
+    {
+      "type": "live",
+      "title": "Las Estrellas {Mexico}",
+      "cover": "https://pbs.twimg.com/profile_images/919459580358230016/aDXdiVvh_400x400.jpg",
+      "desc": "Canal de las Estrellas Mexico",
+      "category": "cmxb1pr32tkf7",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://channel01-onlymex.akamaized.net/hls/live/2022749/event01/index.m3u8"
+        }
+      ],
+      "id": "imy6xpvpq541y",
+      "updated": 1798441641422,
+      "added": 1798441641422
     }
   ]
 }
