@@ -109,10 +109,10 @@ const P = {
       P.loginView(); $('st').textContent = typeof e === 'number' ? P.errTxt(e) : 'No se pudo conectar: ' + e;
     }
   },
-  clean() { return JSON.stringify(P.D, (k, v) => k[0] === '_' ? undefined : (k === 'year' ? +v : v), 2); },
+  clean() { return JSON.stringify(P.D, (k, v) => k[0] === '_' ? undefined : (k === 'year' ? (v === '' || v == null ? undefined : +v) : v), 2); },
   async save() {
     if (!P.dirty) return true;
-    for (const it of P.D.items) if (!yearOk(it.year)) { P.status('Falta un año válido (4 dígitos) en: ' + it.title, 'bad'); return false; }
+    for (const it of P.D.items) if (it.type !== 'live' && !yearOk(it.year)) { P.status('Falta un año válido (4 dígitos) en: ' + it.title, 'bad'); return false; }
     P.status('Guardando…', '');
     try {
       const r = await fetch(P.url(), { method: 'PUT', headers: P.hdr(),
@@ -148,10 +148,10 @@ const P = {
   fc(c) { P.pcat = c; P.rt(); },
   list() {
     const q = norm(P.pq.trim()), cn = id => (P.D.categories.find(c => c.id === id) || {}).name || 'Sin categoría';
-    const L = P.D.items.filter(i => (P.pcat === 'all' || i.category === P.pcat) && (!q || norm(i.title + ' ' + i.year).includes(q)))
+    const L = P.D.items.filter(i => (P.pcat === 'all' || i.category === P.pcat) && (!q || norm(i.title + ' ' + (i.year || '')).includes(q)))
       .sort((a, b) => a.title.localeCompare(b.title, 'es'));
-    $('lst').innerHTML = L.map(i => `<div class="it"><div class="row"><b style="flex:1">${esc(i.title)} (${esc(i.year)})</b>
-      <span class="soft">${esc(cn(i.category))} · ${i.type === 'movie' ? 'Película' : 'Serie'}</span>
+    $('lst').innerHTML = L.map(i => `<div class="it"><div class="row"><b style="flex:1">${esc(i.title)}${i.year ? ' (' + esc(i.year) + ')' : ''}</b>
+      <span class="soft">${esc(cn(i.category))} · ${i.type === 'series' ? 'Serie' : i.type === 'live' ? 'TV En Vivo' : 'Película'}</span>
       <button onclick="P.tg('${i.id}')">${P.open[i.id] ? 'Cerrar' : 'Editar'}</button><button class="dn" onclick="P.del('${i.id}')">Borrar</button></div>
       ${P.open[i.id] ? P.ed(i, i.id) : ''}</div>`).join('') || '<p class="soft">No hay títulos.</p>';
   },
@@ -165,14 +165,14 @@ const P = {
   ed(o, r) {
     const cats = P.D.categories.map(c => `<option value="${c.id}" ${c.id === o.category ? 'selected' : ''}>${esc(c.name)}${c.adult ? ' (+18)' : ''}</option>`).join('');
     const f = k => `oninput="P.f('${r}','${k}',this.value)"`;
-    let h = `<div class="ed">` + (r === 'n' ? `<label>Tipo<select onchange="P.f('n','type',this.value)"><option value="movie" ${o.type === 'movie' ? 'selected' : ''}>Película</option><option value="series" ${o.type === 'series' ? 'selected' : ''}>Serie</option></select></label>` : '') +
+    let h = `<div class="ed">` + (r === 'n' ? `<label>Tipo<select onchange="P.f('n','type',this.value)"><option value="movie" ${o.type === 'movie' ? 'selected' : ''}>Película</option><option value="series" ${o.type === 'series' ? 'selected' : ''}>Serie</option><option value="live" ${o.type === 'live' ? 'selected' : ''}>TV En Vivo</option></select></label>` : '') +
       `<div class="two"><label>Título<input value="${esc(o.title)}" ${f('title')}></label>
-       <label>Año (obligatorio)<input value="${esc(o.year)}" maxlength="4" inputmode="numeric" ${f('year')} onchange="P.chkY('${r}')"></label></div>
+       <label>${o.type === 'live' ? 'Año (opcional)' : 'Año (obligatorio)'}<input value="${esc(o.year)}" maxlength="4" inputmode="numeric" ${f('year')} onchange="P.chkY('${r}')"></label></div>
        <label>Portada (enlace)<input value="${esc(o.cover)}" ${f('cover')}></label>
        <label>Sinopsis<textarea rows="3" ${f('desc')}>${esc(o.desc)}</textarea></label>
        <label>Categoría<select onchange="P.f('${r}','category',this.value)"><option value="">— elige —</option>${cats}</select></label>`;
-    if (o.type === 'movie') {
-      h += `<label>Fuentes (una por línea: Nombre opcional | enlace)<textarea rows="3" oninput="P.src('${r}',this.value)">${esc(o._st)}</textarea></label>`;
+    if (o.type !== 'series') {
+      h += `<label>${o.type === 'live' ? 'Canal en vivo: enlaces .m3u8' : 'Fuentes'} (una por línea: Nombre opcional | enlace)<textarea rows="3" oninput="P.src('${r}',this.value)">${esc(o._st)}</textarea></label>`;
     } else {
       h += (o.seasons || []).map((s, i) => `<div class="sea"><div class="row"><input style="flex:1;margin:0" value="${esc(s.title)}" oninput="P.sf('${r}',${i},'title',this.value)">
         <button onclick="P.mv('${r}',${i},-1)">↑</button><button onclick="P.mv('${r}',${i},1)">↓</button><button class="dn" onclick="P.delS('${r}',${i})">Borrar temporada</button></div>
@@ -190,7 +190,7 @@ const P = {
     if (r === 'n' && k === 'type') { if (v === 'series' && !o.seasons.length) o.seasons.push({ id: uid('s'), title: 'Temporada 1', episodes: [], _t: '' }); P.rt(); return; }
     P.touch(o, r);
   },
-  chkY(r) { const o = P.get(r); if (!yearOk(o.year)) P.status('El año debe tener 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad'); },
+  chkY(r) { const o = P.get(r); if (o.type !== 'live' && !yearOk(o.year)) P.status('El año debe tener 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad'); },
   src(r, v) { const o = P.get(r); o._st = v; o.sources = parseSrc(v); P.touch(o, r); },
   sf(r, i, k, v) { const o = P.get(r), s = o.seasons[i]; s[k] = v; if (k === '_t') s.episodes = parseEps(v, s.id); P.touch(o, r); },
   addS(r) { const o = P.get(r); o.seasons = o.seasons || []; o.seasons.push({ id: uid('s'), title: 'Temporada ' + (o.seasons.length + 1), episodes: [], _t: '' }); P.touch(o, r); P.rt(); },
@@ -216,13 +216,14 @@ const P = {
   async pub() {
     const d = P.draft;
     if (!d.title.trim()) return P.status('Falta el título.', 'bad');
-    if (!yearOk(d.year)) return P.status('El año es obligatorio: 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad');
+    if (d.type !== 'live' && !yearOk(d.year)) return P.status('El año es obligatorio: 4 dígitos (entre 1888 y ' + (new Date().getFullYear() + 1) + ').', 'bad');
     if (!d.category) return P.status('Elige una categoría.', 'bad');
-    const n = d.type === 'movie' ? d.sources.length : d.seasons.reduce((a, s) => a + s.episodes.length, 0);
+    const n = d.type !== 'series' ? d.sources.length : d.seasons.reduce((a, s) => a + s.episodes.length, 0);
     if (!n) return P.status('Agrega al menos una fuente o un episodio.', 'bad');
     const it = JSON.parse(JSON.stringify(d, (k, v) => k[0] === '_' ? undefined : v));
     it.id = uid('i'); it.title = it.title.trim(); it.added = it.updated = Date.now();
-    if (it.type === 'movie') delete it.seasons; else delete it.sources;
+    if (it.type !== 'series') delete it.seasons; else delete it.sources;
+    if (it.type === 'live' && !String(it.year).trim()) delete it.year;
     const was = P.dirty; P.D.items.push(it); P.dirty = true;
     if (await P.save()) { P.draft = newDraft(); P.rt(); }
     else { P.D.items.pop(); P.dirty = was; }

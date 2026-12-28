@@ -41,7 +41,7 @@ try { if (tg) { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disabl
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const full = i => i.title + ' (' + i.year + ')';
+const full = i => i.year ? i.title + ' (' + i.year + ')' : i.title;
 
 let D = null;                                   // datos (data.json)
 const S = { tab: 'lib', q: '', cat: 'all', kind: 'all' };   // filtros
@@ -81,7 +81,6 @@ const A = {
       `<input type="search" id="q" placeholder="Buscar por título o año" value="${esc(S.q)}" oninput="S.q=this.value;A.grid()">` +
       `<div class="row">${bt('Todo', S.cat === 'all', "A.setCat('all')")}${bt('Recién añadidos', S.cat === 'recent', "A.setCat('recent')")}` +
       cats.map(c => bt(c.name, S.cat === c.id, `A.setCat('${c.id}')`)).join('') + `</div>` +
-      `<div class="row">${bt('Todo', S.kind === 'all', "A.setKind('all')")}${bt('Películas', S.kind === 'movie', "A.setKind('movie')")}${bt('Series', S.kind === 'series', "A.setKind('series')")}</div>` +
       `<div class="grid" id="gr"></div>`;
     A.grid(); A.show('home');
   },
@@ -91,7 +90,7 @@ const A = {
     let L = D.items.map((it, ix) => ({ it, ix })).filter(o => adIds.has(o.it.category) === ad);
     if (S.kind !== 'all') L = L.filter(o => o.it.type === S.kind);
     const q = norm(S.q.trim());
-    if (q) L = L.filter(o => norm(o.it.title + ' ' + o.it.year).includes(q));
+    if (q) L = L.filter(o => norm(o.it.title + ' ' + (o.it.year || '')).includes(q));
     if (S.cat === 'recent') {
       L.sort((a, b) => ((b.it.updated || b.it.added || 0) - (a.it.updated || a.it.added || 0)) || (b.ix - a.ix));
       L = L.slice(0, 20);
@@ -112,7 +111,7 @@ const A = {
   drawDetail() {
     const it = V.item;
     let body = '';
-    if (it.type === 'movie') {
+    if (it.type !== 'series') {
       body = `<div class="row">` + (it.sources || []).map((s, i) => `<button class="b" onclick="A.playMovie(${i})">▶ ${esc(s.label || 'Opción ' + (i + 1))}</button>`).join('') + `</div>`;
     } else {
       const ss = it.seasons || [], s = ss[V.seasonSel];
@@ -121,14 +120,14 @@ const A = {
     }
     $('detail').innerHTML = `<button class="b" onclick="A.back()">← Volver</button><div class="det" style="margin-top:12px">` +
       (it.cover ? `<img src="${esc(it.cover)}" referrerpolicy="no-referrer" loading="lazy" alt="">` : `<div class="ph">Sin portada</div>`) +
-      `<div style="flex:1;min-width:220px"><h1>${esc(full(it))}</h1><p class="soft">${it.type === 'movie' ? 'Película' : 'Serie'}</p><p>${esc(it.desc)}</p></div></div><div style="margin-top:14px">${body}</div>`;
+      `<div style="flex:1;min-width:220px"><h1>${esc(full(it))}</h1><p class="soft">${it.type === 'series' ? 'Serie' : it.type === 'live' ? 'TV en vivo' : 'Película'}</p><p>${esc(it.desc)}</p></div></div><div style="margin-top:14px">${body}</div>`;
   },
   // ----- Reproductor -----
   playMovie(i) { V.free = false; V.src = i; A.player(); },
   playEp(si, ei) { V.free = false; V.si = si; V.ei = ei; V.src = 0; A.player(); },
   curSources() {
     const it = V.item;
-    return it.type === 'movie' ? (it.sources || []) : ((it.seasons[V.si] || {}).episodes[V.ei] || {}).sources || [];
+    return it.type !== 'series' ? (it.sources || []) : ((it.seasons[V.si] || {}).episodes[V.ei] || {}).sources || [];
   },
   flat() { const r = []; V.item.seasons.forEach((s, si) => s.episodes.forEach((e, ei) => r.push([si, ei]))); return r; },
   step(d) {
