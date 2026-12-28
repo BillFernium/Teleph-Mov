@@ -773,10 +773,10 @@
     },
     {
       "type": "movie",
-      "title": "TEST",
-      "year": 1999,
-      "cover": "",
-      "desc": "",
+      "title": "Ray Gunn",
+      "year": 2026,
+      "cover": "https://static.wikia.nocookie.net/doblaje/images/4/48/Ray_Gunn_-_Poster.png/revision/latest?cb=20261218195922&path-prefix=es",
+      "desc": "Ambientada en la ciudad retrofuturista de Metropia (un 1939 alternativo donde conviven humanos y alienígenas), sigue a Raymond Gunn, el último detective privado humano, mientras investiga asesinatos y una conspiración vinculada a la estrella Venus Nova.",
       "category": "c1",
       "sources": [
         {
@@ -785,7 +785,7 @@
         }
       ],
       "id": "imy6pyry8ytz8",
-      "updated": 1798430250069,
+      "updated": 1798431121622,
       "added": 1798428619520
     }
   ]
