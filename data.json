@@ -789,23 +789,6 @@
       "added": 1798428619520
     },
     {
-      "type": "movie",
-      "title": "TEST",
-      "year": 1999,
-      "cover": "",
-      "desc": "",
-      "category": "c1",
-      "sources": [
-        {
-          "label": "Opción 1",
-          "url": "https://superplayer.ws/e/278d8c749584"
-        }
-      ],
-      "id": "imy6u1w3x0347",
-      "updated": 1798439776966,
-      "added": 1798435483341
-    },
-    {
       "type": "live",
       "title": "Las Estrellas {Mexico}",
       "cover": "https://pbs.twimg.com/profile_images/919459580358230016/aDXdiVvh_400x400.jpg",
