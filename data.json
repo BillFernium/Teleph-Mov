@@ -6,11 +6,6 @@
   },
   "categories": [
     {
-      "id": "c1",
-      "name": "Ejemplos",
-      "adult": false
-    },
-    {
       "id": "cmy8f1pr7vodq",
       "name": "Peliculas",
       "adult": false
