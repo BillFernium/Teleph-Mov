@@ -3,6 +3,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mini App</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e2338">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{--bg:#161a2b;--bar:#1e2338;--btn:#2a3050;--tx:#eceff8;--soft:#99a1bf;--ac:#7fd0c4}
@@ -41,6 +45,10 @@ try { if (tg) { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disabl
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// ¿Es la app instalada (APK/PWA)? Entonces NO se muestra el botón «Instalar APK»
+let IS_APP = false;
+try { IS_APP = matchMedia('(display-mode: standalone)').matches || document.referrer.indexOf('android-app://') === 0 || /[?&]src=app/.test(location.search); } catch (e) {}
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const full = i => i.year ? i.title + ' (' + i.year + ')' : i.title;
 
 let D = null;                                   // datos (data.json)
@@ -61,6 +69,15 @@ const A = {
     if (V.view === 'player') { $('player').innerHTML = ''; A.show('detail'); }
     else if (V.view === 'detail') A.show('home');
   },
+  // ----- Instalar APK (solo Android, solo si hay enlace y no es la app instalada) -----
+  apkBtn() {
+    const u = D.settings.apkUrl;
+    return (u && IS_ANDROID && !IS_APP) ? `<button class="b on" onclick="A.apk()">⬇ Instalar APK</button>` : '';
+  },
+  apk() {
+    const u = D.settings.apkUrl; if (!u) return;
+    if (tg && tg.openLink) tg.openLink(u); else window.open(u, '_blank', 'noopener');
+  },
   // ----- Inicio -----
   tab(t) {
     if (t === 'adult' && !localStorage.getItem('adultOk')) {
@@ -76,7 +93,7 @@ const A = {
     const ad = S.tab === 'adult';
     const cats = D.categories.filter(c => !!c.adult === ad);
     const bt = (t, on, f) => `<button class="b ${on ? 'on' : ''}" onclick="${f}">${esc(t)}</button>`;
-    $('home').innerHTML = `<h1>${esc(D.settings.title)}</h1>` +
+    $('home').innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h1 style="margin:6px 0">${esc(D.settings.title)}</h1>${A.apkBtn()}</div>` +
       (D.settings.adultEnabled ? `<div class="row">${bt('Biblioteca', !ad, "A.tab('lib')")}${bt('+18', ad, "A.tab('adult')")}</div>` : '') +
       `<input type="search" id="q" placeholder="Buscar por título o año" value="${esc(S.q)}" oninput="S.q=this.value;A.grid()">` +
       `<div class="row">${bt('Todo', S.cat === 'all', "A.setCat('all')")}${bt('Recién añadidos', S.cat === 'recent', "A.setCat('recent')")}` +
@@ -223,6 +240,8 @@ const A = {
 
 if (tg && tg.BackButton) tg.BackButton.onClick(() => A.back());
 document.addEventListener('keydown', e => { if (e.key === 'Escape') A.back(); });
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // ---------- Carga de datos ----------
 fetch('data.json?' + Date.now())

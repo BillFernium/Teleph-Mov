@@ -251,6 +251,7 @@ const P = {
   // ----- Pestaña General -----
   tGen() {
     return `<h2>General</h2><label>Título de la app<input value="${esc(P.D.settings.title)}" oninput="P.D.settings.title=this.value;P.mark()"></label>
+      <label>Enlace de descarga del APK (opcional; si lo dejas vacío, el botón «Instalar APK» no aparece)<input placeholder="https://github.com/…/releases/download/…/app.apk" value="${esc(P.D.settings.apkUrl || '')}" oninput="P.D.settings.apkUrl=this.value.trim();P.mark()"></label>
       <label><input type="checkbox" ${P.D.settings.adultEnabled ? 'checked' : ''} onchange="P.D.settings.adultEnabled=this.checked;P.mark()">Mostrar la sección +18</label>`;
   }
 };
