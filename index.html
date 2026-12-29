@@ -153,7 +153,7 @@ const A = {
   },
   setSrc(i) { V.free = false; V.src = i; A.player(); },
   toggleFree() { V.free = !V.free; A.player(); },
-  ext() { const s = A.curSources()[V.src]; if (!s) return; if (tg && tg.openLink) tg.openLink(s.url); else window.open(s.url, '_blank', 'noopener'); },
+  ext() { const s = A.curSources()[V.src]; if (!s) return; if (window.TMApp && TMApp.open) TMApp.open(s.url); else if (tg && tg.openLink) tg.openLink(s.url); else window.open(s.url, '_blank', 'noopener'); },
   // Pantalla completa: 1) nativa, 2) nativa de iPhone para <video>, 3) forzada con CSS
   fs() {
     const b = $('box'); if (!b) return;
