@@ -1,6 +1,6 @@
 {
-  "name": "Teleph-Mov",
-  "short_name": "Teleph-Mov",
+  "name": "FunV",
+  "short_name": "FunV",
   "description": "Series y películas",
   "start_url": "./?src=app",
   "scope": "./",
