@@ -157,6 +157,23 @@
       "id": "imy9usgvpznk0",
       "updated": 1798618121845,
       "added": 1798618121845
+    },
+    {
+      "type": "movie",
+      "title": "El gato con sombrero",
+      "year": 2026,
+      "cover": "https://image.tmdb.org/t/p/w500/s1ROQLMLPUzED76XqBdgG6ymGrf.jpg",
+      "desc": "Un astuto gato lleva el caos con sus travesuras a la vida de un par de hermanos que lidian con su mudanza a una nueva ciudad.",
+      "category": "cmy9sld3uwutt",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/aae1a35a57cc"
+        }
+      ],
+      "id": "imy9ut8wvn7ri",
+      "updated": 1798618158176,
+      "added": 1798618158176
     }
   ]
 }
