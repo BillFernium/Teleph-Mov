@@ -34,6 +34,7 @@ const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
 const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\s/g, ''))));
+const full = i => i.year ? i.title + ' (' + i.year + ')' : i.title;
 const yearOk = y => /^\d{4}$/.test(String(y).trim()) && +y >= 1888 && +y <= new Date().getFullYear() + 1;
 
 // Convierte texto <-> datos
@@ -210,9 +211,9 @@ const P = {
   // ----- Pestaña Crear -----
   tCreate() {
     if (!P.D.categories.length) return '<p>Primero crea una categoría en la pestaña «Categorías».</p>';
-    return `<h2>Crear nuevo título</h2>${P.ed(P.draft, 'n')}<div class="row"><button class="on" onclick="P.pub()">Publicar y guardar</button><button class="dn" onclick="P.discard()">Descartar borrador</button></div>`;
+    return `<h2>Crear nuevo título</h2>${P.impBox()}${P.ed(P.draft, 'n')}<div class="row"><button class="on" onclick="P.pub()">Publicar y guardar</button><button class="dn" onclick="P.discard()">Descartar borrador</button></div>`;
   },
-  discard() { if (confirm('¿Descartar el borrador?')) { P.draft = newDraft(); P.rt(); } },
+  discard() { if (confirm('¿Descartar el borrador?')) { P.draft = newDraft(); P.ims = ''; P.rt(); } },
   async pub() {
     const d = P.draft;
     if (!d.title.trim()) return P.status('Falta el título.', 'bad');
@@ -220,13 +221,84 @@ const P = {
     if (!d.category) return P.status('Elige una categoría.', 'bad');
     const n = d.type !== 'series' ? d.sources.length : d.seasons.reduce((a, s) => a + s.episodes.length, 0);
     if (!n) return P.status('Agrega al menos una fuente o un episodio.', 'bad');
+    if (d.type === 'series') {
+      let bad = 0; d.seasons.forEach(s => s.episodes.forEach(e => { if (!e.sources.length) bad++; }));
+      if (bad) return P.status('Hay ' + bad + ' episodio(s) sin enlace. Escribe el enlace después del | o borra esas líneas.', 'bad');
+    }
     const it = JSON.parse(JSON.stringify(d, (k, v) => k[0] === '_' ? undefined : v));
     it.id = uid('i'); it.title = it.title.trim(); it.added = it.updated = Date.now();
     if (it.type !== 'series') delete it.seasons; else delete it.sources;
     if (it.type === 'live' && !String(it.year).trim()) delete it.year;
     const was = P.dirty; P.D.items.push(it); P.dirty = true;
-    if (await P.save()) { P.draft = newDraft(); P.rt(); }
+    if (await P.save()) { P.draft = newDraft(); P.ims = ''; P.rt(); }
     else { P.D.items.pop(); P.dirty = was; }
+  },
+
+  // ----- Autocompletar con IMDb / TMDB (solo en el panel; la app del usuario no usa APIs) -----
+  impBox() {
+    return `<div class="it"><b>Autocompletar con IMDb / TMDB</b>
+      <div class="soft">Pega un ID de IMDb (ej. tt1375666), un ID de TMDB (número) o el enlace de la página. Con un ID numérico de TMDB, elige antes el Tipo (película o serie) en el formulario de abajo.</div>
+      <div class="row"><input id="imid" style="flex:1;margin:0" placeholder="tt1375666  ·  27205  ·  enlace"><button class="on" onclick="P.imp()">Buscar y rellenar</button></div>
+      <label style="margin-top:8px"><input type="checkbox" id="imse" checked>Series: cargar también las temporadas y los nombres de los episodios</label>
+      <div id="imst" class="soft">${esc(P.ims || '')}</div>
+      <div class="soft" style="font-size:.75rem">This product uses the TMDB API but is not endorsed or certified by TMDB.</div></div>`;
+  },
+  async imp() {
+    const key = (localStorage.getItem('adm_tmdb') || '').trim();
+    const msg = t => { P.ims = t; const e = $('imst'); if (e) e.textContent = t; };
+    if (!key) return msg('Falta tu clave de TMDB. Pégala en la pestaña General (ahí dice cómo conseguirla).');
+    const raw = $('imid').value.trim();
+    if (!raw) return msg('Escribe o pega un ID o un enlace.');
+    // Llamada a TMDB (acepta clave v3 o "token de lectura" v4)
+    const get = async path => {
+      const bearer = key.length > 40;
+      const url = 'https://api.themoviedb.org/3' + path + (path.includes('?') ? '&' : '?') + 'language=es-MX' + (bearer ? '' : '&api_key=' + encodeURIComponent(key));
+      const r = await fetch(url, bearer ? { headers: { Authorization: 'Bearer ' + key } } : {});
+      if (r.status === 401) throw new Error('Clave de TMDB inválida (401).');
+      if (r.status === 404) throw new Error('No se encontró ese ID en TMDB.');
+      if (!r.ok) throw new Error('Error de TMDB (' + r.status + ').');
+      return r.json();
+    };
+    try {
+      msg('Buscando…');
+      let kind, id, m;
+      if ((m = raw.match(/tt\d{6,10}/))) {
+        const j = await get('/find/' + m[0] + '?external_source=imdb_id');
+        if (j.movie_results && j.movie_results[0]) { kind = 'movie'; id = j.movie_results[0].id; }
+        else if (j.tv_results && j.tv_results[0]) { kind = 'tv'; id = j.tv_results[0].id; }
+        else throw new Error('Ese ID de IMDb no corresponde a una película ni a una serie (o TMDB no lo tiene).');
+      } else if ((m = raw.match(/themoviedb\.org\/(movie|tv)\/(\d+)/))) { kind = m[1]; id = m[2]; }
+      else if (/^\d+$/.test(raw)) {
+        if (P.draft.type === 'live') throw new Error('TV En Vivo no usa IMDb/TMDB. Cambia el Tipo a película o serie.');
+        kind = P.draft.type === 'series' ? 'tv' : 'movie'; id = raw;
+      } else throw new Error('No reconozco ese formato. Usa un ID de IMDb (tt…), un número de TMDB o el enlace de la página.');
+      const d = await get('/' + kind + '/' + id);
+      const dr = P.draft;
+      if (dr.title.trim() && !confirm('Se reemplazarán los datos del borrador (título, año, portada, sinopsis). ¿Continuar?')) return msg('');
+      dr.type = kind === 'tv' ? 'series' : 'movie';
+      dr.title = d.title || d.name || '';
+      dr.year = (d.release_date || d.first_air_date || '').slice(0, 4);
+      dr.cover = d.poster_path ? 'https://image.tmdb.org/t/p/w500' + d.poster_path : '';
+      dr.desc = d.overview || '';
+      const gs = (d.genres || []).map(g => norm(g.name));
+      const c = P.D.categories.find(c => gs.includes(norm(c.name)));
+      if (c) dr.category = c.id;
+      if (kind === 'tv') {
+        dr.seasons = [];
+        const ss = (d.seasons || []).filter(s => s.season_number > 0).slice(0, 40);
+        if ($('imse') && $('imse').checked && ss.length) {
+          for (const s of ss) {
+            msg('Cargando temporada ' + s.season_number + ' de ' + ss.length + '…');
+            const sj = await get('/tv/' + id + '/season/' + s.season_number);
+            const t = (sj.episodes || []).map(e => 'Episodio ' + e.episode_number + (e.name ? ' - ' + e.name : '') + ' | ').join('\n');
+            const sid = uid('s');
+            dr.seasons.push({ id: sid, title: s.name || 'Temporada ' + s.season_number, episodes: parseEps(t, sid), _t: t });
+          }
+        } else dr.seasons.push({ id: uid('s'), title: 'Temporada 1', episodes: [], _t: '' });
+      }
+      P.ims = 'Datos cargados: ' + full(dr) + '. Revisa todo y agrega los enlaces (en series, escribe cada enlace después del | de cada episodio).';
+      P.rt();
+    } catch (e) { msg(e.message || 'No se pudo conectar con TMDB.'); }
   },
 
   // ----- Pestaña Categorías -----
@@ -251,6 +323,8 @@ const P = {
   // ----- Pestaña General -----
   tGen() {
     return `<h2>General</h2><label>Título de la app<input value="${esc(P.D.settings.title)}" oninput="P.D.settings.title=this.value;P.mark()"></label>
+      <label>Clave de TMDB (solo se guarda en este navegador, nunca en data.json)<input type="password" value="${esc(localStorage.getItem('adm_tmdb') || '')}" oninput="localStorage.setItem('adm_tmdb', this.value.trim())"></label>
+      <div class="soft" style="margin-bottom:12px">Cómo conseguirla (gratis): entra a themoviedb.org, crea una cuenta y confirma el correo. Luego Configuración (Settings) &gt; API &gt; Create &gt; Developer, acepta los términos, rellena el formulario (uso personal) y copia la «API Key». También sirve el «API Read Access Token».</div>
       <label>Enlace de descarga del APK (opcional; si lo dejas vacío, el botón «Instalar APK» no aparece)<input placeholder="https://github.com/…/releases/download/…/app.apk" value="${esc(P.D.settings.apkUrl || '')}" oninput="P.D.settings.apkUrl=this.value.trim();P.mark()"></label>
       <label><input type="checkbox" ${P.D.settings.adultEnabled ? 'checked' : ''} onchange="P.D.settings.adultEnabled=this.checked;P.mark()">Mostrar la sección +18</label>`;
   }
