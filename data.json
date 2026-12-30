@@ -7,12 +7,17 @@
   "categories": [
     {
       "id": "cmy8f1pr7vodq",
-      "name": "Peliculas",
+      "name": "PELICULAS",
       "adult": false
     },
     {
       "id": "cmy9sb5skkshc",
       "name": "EN CINEMAS",
+      "adult": false
+    },
+    {
+      "id": "cmy9sld3uwutt",
+      "name": "ANIMADAS",
       "adult": false
     }
   ],
