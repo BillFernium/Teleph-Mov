@@ -16,5 +16,23 @@
       "adult": false
     }
   ],
-  "items": []
+  "items": [
+    {
+      "type": "movie",
+      "title": "Puella Magi Madoka Magica. La película: La noche de Walpurgis - El ascenso",
+      "year": 2026,
+      "cover": "https://image.tmdb.org/t/p/w500/9szX9jqjCwrBVp4Ggo98dJvyeOZ.jpg",
+      "desc": "",
+      "category": "cmy9sb5skkshc",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/5034de653714"
+        }
+      ],
+      "id": "imy9sd1tvzm57",
+      "updated": 1798614043267,
+      "added": 1798614043267
+    }
+  ]
 }
