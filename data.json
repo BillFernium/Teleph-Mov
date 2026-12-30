@@ -106,6 +106,23 @@
       "id": "imy9u371mfiup",
       "updated": 1798616942698,
       "added": 1798616942698
+    },
+    {
+      "type": "movie",
+      "title": "Jeepers Creepers: La Reencarnación del Demonio",
+      "year": 2022,
+      "cover": "https://image.tmdb.org/t/p/w500/kPlknIjzXkmhmR24NfXa4ECc5Wm.jpg",
+      "desc": "Obligada a viajar con su novio a un festival de terror, Laine comienza a experimentar visiones inquietantes asociadas con la leyenda urbana de The Creeper. A medida que llega el festival y el entretenimiento empapado de sangre se convierte en un frenesí, ella se convierte en el centro mientras se convoca a algo sobrenatural.",
+      "category": "cmy8f1pr7vodq",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/c06310ddffc4"
+        }
+      ],
+      "id": "imy9u43pag717",
+      "updated": 1798616985022,
+      "added": 1798616985022
     }
   ]
 }
