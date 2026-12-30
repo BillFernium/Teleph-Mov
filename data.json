@@ -89,6 +89,23 @@
       "id": "imy9u2gke11l9",
       "updated": 1798616908382,
       "added": 1798616908382
+    },
+    {
+      "type": "movie",
+      "title": "Jeepers Creepers 3: El Regreso del Demonio",
+      "year": 2017,
+      "cover": "https://image.tmdb.org/t/p/w500/zOGuuXPakkQCxkgriylW4aeoFeM.jpg",
+      "desc": "La historia transcurre entre la primera y segunda entrega y en ella el escéptico Sargento Tubbs unirá sus fuerzas con un grupo de armado que quiere destruir a The Creeper de una vez por todas. A medida que se produce un sangriento enfrentamiento entre ellos, podrán descubrir los orígenes de la criatura.",
+      "category": "cmy8f1pr7vodq",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/8793dc59794f"
+        }
+      ],
+      "id": "imy9u371mfiup",
+      "updated": 1798616942698,
+      "added": 1798616942698
     }
   ]
 }
