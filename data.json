@@ -140,6 +140,23 @@
       "id": "imy9urkjdphd0",
       "updated": 1798618079929,
       "added": 1798618079929
+    },
+    {
+      "type": "movie",
+      "title": "Jimmy Neutrón: El niño genio",
+      "year": 2001,
+      "cover": "https://image.tmdb.org/t/p/w500/gYKPonJSRYmFPrCAr4OjKEjDoDa.jpg",
+      "desc": "Vivir en una pequeña ciudad como Retroville no es muy animado; por eso Jimmy y sus amigos esperan con expectación la noche de inauguración del nuevo parque de atracciones de Retroland. Mientras montan en la montaña rusa y se atiborran de algodón hilado, todos los adultos de Retroville se ven abducidos por los Yokians, unos alienígenas verdes con forma de huevo.",
+      "category": "cmy9sld3uwutt",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/74694fbf19bd"
+        }
+      ],
+      "id": "imy9usgvpznk0",
+      "updated": 1798618121845,
+      "added": 1798618121845
     }
   ]
 }
