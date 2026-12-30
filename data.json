@@ -55,6 +55,23 @@
       "id": "imy9toqckfh80",
       "updated": 1798616267876,
       "added": 1798616267876
+    },
+    {
+      "type": "movie",
+      "title": "El demonio",
+      "year": 2001,
+      "cover": "https://image.tmdb.org/t/p/w500/x2fWYlY2Ad2FL2Ad9p1HTgJEi8x.jpg",
+      "desc": "Trish Jenner y su hermano menor Derry cruzan los Estados Unidos en coche, en un viaje largo y aburrido cuya monotonía sólo se rompe por sus continuas discusiones. De pronto, en mitad de ninguna parte, descubren una iglesia abandonada cuyo tejado está cubierto por una espesa bandada de cuervos y ven como un misterioso personaje arroja un bulto al interior de una gran boca del alcantarillado. A partir de ese momento comienzan una huída aterradora, perseguidos por una de las criaturas más letales que se pueda imaginar.",
+      "category": "cmy8f1pr7vodq",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/cc2985a34742"
+        }
+      ],
+      "id": "imy9u1p9qvm5m",
+      "updated": 1798616873006,
+      "added": 1798616873006
     }
   ]
 }
