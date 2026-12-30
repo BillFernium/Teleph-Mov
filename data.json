@@ -9,6 +9,11 @@
       "id": "cmy8f1pr7vodq",
       "name": "Peliculas",
       "adult": false
+    },
+    {
+      "id": "cmy9sb5skkshc",
+      "name": "EN CINEMAS",
+      "adult": false
     }
   ],
   "items": []
