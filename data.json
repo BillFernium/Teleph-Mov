@@ -38,6 +38,23 @@
       "id": "imy9sd1tvzm57",
       "updated": 1798614043267,
       "added": 1798614043267
+    },
+    {
+      "type": "movie",
+      "title": "Avengers: Doomsday",
+      "year": 2026,
+      "cover": "https://image.tmdb.org/t/p/w500/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
+      "desc": "Los queridos héroes de tres universos distintos se ven arrastrados hacia una colisión mortal donde enfrentarán una amenaza existencial como ninguna otra que hayan encontrado.",
+      "category": "cmy9sb5skkshc",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/c6cc9292bd73"
+        }
+      ],
+      "id": "imy9toqckfh80",
+      "updated": 1798616267876,
+      "added": 1798616267876
     }
   ]
 }
