@@ -19,6 +19,11 @@
       "id": "cmy9sld3uwutt",
       "name": "ANIMADAS",
       "adult": false
+    },
+    {
+      "id": "cmydzaiggyu48",
+      "name": "SERIES ANIMADAS",
+      "adult": false
     }
   ],
   "items": [
@@ -208,6 +213,155 @@
       "id": "imydw7yxs8rfg",
       "updated": 1798862389408,
       "added": 1798862389408
+    },
+    {
+      "type": "series",
+      "title": "La robot adolescente",
+      "year": 2002,
+      "cover": "https://image.tmdb.org/t/p/w500/fH1eFx0FgQ6EoGhitzvfvT1hgGV.jpg",
+      "desc": "Sigue las aventuras de XJ-9, mejor conocida como Jenny Wakeman, una chica robot que intenta malabarear su responsabilidad de proteger la Tierra mientras intenta vivir una vida adolescente normal.",
+      "category": "cmydzaiggyu48",
+      "seasons": [
+        {
+          "id": "smydz647bd323",
+          "title": "Temporada 1",
+          "episodes": [
+            {
+              "id": "smydz647bd323e1",
+              "title": "Episodio 1",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/998b01846e29"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e2",
+              "title": "Episodio 2",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/9716812eef13"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e3",
+              "title": "Episodio 3",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/d95fdc907909"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e4",
+              "title": "Episodio 4",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/a47057907a92"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e5",
+              "title": "Episodio 5",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/d439ba7176f8"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e6",
+              "title": "Episodio 6",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/a14c78676888"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e7",
+              "title": "Episodio 7",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/583bef3d20f8"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e8",
+              "title": "Episodio 8",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/f0ae11c00e17"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e9",
+              "title": "Episodio 9",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/17d846db690f"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e10",
+              "title": "Episodio 10",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/c3c27f3e4403"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e11",
+              "title": "Episodio 11",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/a91f6b90afa5"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e12",
+              "title": "Episodio 12",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/609587d6a540"
+                }
+              ]
+            },
+            {
+              "id": "smydz647bd323e13",
+              "title": "Episodio 13",
+              "sources": [
+                {
+                  "label": "Opción 1",
+                  "url": "https://superplayer.ws/e/3d193729211e"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "id": "imydzapc10qm3",
+      "updated": 1798867555777,
+      "added": 1798867555777
     }
   ]
 }
