@@ -191,6 +191,23 @@
       "id": "imydw7fc44s8a",
       "updated": 1798862364004,
       "added": 1798862364004
+    },
+    {
+      "type": "movie",
+      "title": "Godzilla Minus Zero",
+      "year": 2026,
+      "cover": "https://image.tmdb.org/t/p/w500/PqwtogA5wRRkboXSQQNuxtXwoy.jpg",
+      "desc": "La guerra dejó a Japón en la ruina, y Godzilla lo sumió en una situación aún peor. Han pasado dos años desde entonces, y el país ha librado una lucha ardua por recuperarse y finalmente retomar su vida cotidiana. Justo cuando la humanidad lograba aferrarse a una paz duramente conquistada, una nueva amenaza irrumpe, aplastando la esperanza en un instante.",
+      "category": "cmy9sb5skkshc",
+      "sources": [
+        {
+          "label": "Opción 1",
+          "url": "https://superplayer.ws/e/b73e67e5e7ee"
+        }
+      ],
+      "id": "imydw7yxs8rfg",
+      "updated": 1798862389408,
+      "added": 1798862389408
     }
   ]
 }
